@@ -82,6 +82,45 @@ const bookAttrs = profile.bookingUrl
 const tpUrl = profile.trainerProfileUrl || "";
 const tpReady = /^https?:\/\//.test(tpUrl) || (tpUrl && existsSync(new URL(`../${tpUrl}`, import.meta.url)));
 
+// Title, description, canonical, Open Graph and Twitter tags for every page (US-17).
+const seoHead = ({ title, description, path, noindex = false }) => {
+  const url = `${profile.siteUrl}${path}`;
+  const img = `${profile.siteUrl}/og-image.png`;
+  return `<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}" />
+<link rel="canonical" href="${esc(url)}" />
+${noindex ? `<meta name="robots" content="noindex, nofollow" />\n` : ""}<meta property="og:type" content="website" />
+<meta property="og:site_name" content="${esc(profile.name)}" />
+<meta property="og:title" content="${esc(title)}" />
+<meta property="og:description" content="${esc(description)}" />
+<meta property="og:url" content="${esc(url)}" />
+<meta property="og:image" content="${esc(img)}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="${esc(profile.ogImageAlt)}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${esc(title)}" />
+<meta name="twitter:description" content="${esc(description)}" />
+<meta name="twitter:image" content="${esc(img)}" />
+<meta name="twitter:image:alt" content="${esc(profile.ogImageAlt)}" />`;
+};
+
+// GoatCounter (US-16): no cookies, so no banner. Loaded only on the live site, never on
+// localhost, private-network addresses or file:// previews. Empty code = no analytics.
+const analytics = profile.goatcounterCode
+  ? `<script>
+  (function () {
+    var h = location.hostname;
+    if (location.protocol === 'file:' || /^(localhost|127\\.|0\\.0\\.0\\.0|10\\.|192\\.168\\.|\\[?::1\\]?$)/.test(h)) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://${esc(profile.goatcounterCode)}.goatcounter.com/count');
+    document.head.appendChild(s);
+  })();
+</script>`
+  : "";
+
 const title = `${profile.name} | ${profile.headline}`;
 const description = `${profile.name}: ${profile.headline}. ${profile.subhead}. ${profile.stats[0].value} ${profile.stats[0].label.toLowerCase()}.`;
 
@@ -90,17 +129,9 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}" />
-<link rel="canonical" href="${esc(profile.siteUrl)}/" />
+${seoHead({ title, description, path: "/" })}
 <link rel="alternate" type="application/rss+xml" title="${esc(profile.name)} – updates" href="${esc(profile.siteUrl)}/feed.xml" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="${esc(title)}" />
-<meta property="og:description" content="${esc(description)}" />
-<meta property="og:url" content="${esc(profile.siteUrl)}/" />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="${esc(title)}" />
-<meta name="twitter:description" content="${esc(description)}" />
+${analytics}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
@@ -256,7 +287,7 @@ const html = `<!DOCTYPE html>
 <footer><div class="wrap">
   <span>© ${new Date().getFullYear()} ${esc(profile.name)} · ${esc(profile.headline)}</span>
   <span class="footer-links">${socialLinks()}</span>
-  <span>Built from JSON with a little help from Claude · last updated ${fmtDate(new Date().toISOString().slice(0, 10))}</span>
+  <span><a href="how-this-site-works.html">How this site runs on AI</a> · built from JSON with Claude Code · last updated ${fmtDate(new Date().toISOString().slice(0, 10))}</span>
 </div></footer>
 </body>
 </html>
@@ -274,9 +305,8 @@ const trainerHtml = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${esc(profile.name)} – Trainer profile</title>
-<meta name="description" content="${esc(profile.name)}: ${esc(t.positioning)}" />
-<link rel="canonical" href="${esc(profile.siteUrl)}/trainer-profile.html" />
+${seoHead({ title: `${profile.name} – Trainer profile`, description: `${profile.name}: ${t.positioning}`, path: "/trainer-profile.html" })}
+${analytics}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
@@ -368,8 +398,8 @@ const resumeHtml = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Resume lines – ${esc(profile.name)}</title>
+${seoHead({ title: `Resume lines – ${profile.name}`, description: `ATS-friendly resume lines for ${profile.name}'s projects.`, path: "/resume-lines.html", noindex: true })}
+${analytics}
 <style>
   :root{--ink:#0D1117;--ink-2:#161D2B;--gold:#C8A96E;--gold-light:#E8CFA0;--text:#E8EDF5;--dim:#97A3BA;--border:rgba(255,255,255,.08)}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -419,6 +449,123 @@ const resumeHtml = `<!DOCTYPE html>
 </html>
 `;
 
+// ---------- how-this-site-works.html: AI case study (US-18) ----------
+const cs = read("case-study.json");
+const ts = cs.timeSaved || {};
+const hasTimes = Boolean(ts.before && ts.after);
+
+// Architecture diagram. viewBox is 360 wide so labels stay readable at 375 px.
+const box = (x, y, w, h, label, sub, cls = "") =>
+  `<g class="node ${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" />` +
+  `<text x="${x + w / 2}" y="${y + (sub ? h / 2 - 3 : h / 2 + 5)}" class="label">${esc(label)}</text>` +
+  (sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 15}" class="sub">${esc(sub)}</text>` : "") + `</g>`;
+const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="edge" marker-end="url(#arrow)" />`;
+const diagram = `<svg class="diagram" viewBox="0 0 360 500" role="img" aria-labelledby="dg-title dg-desc">
+  <title id="dg-title">How this site is built</title>
+  <desc id="dg-desc">Claude Code adds entries to updates.json. A nightly GitHub Action syncs repos into github.json and rebuilds. All data/*.json files go through scripts/build.mjs, which writes index.html and the other pages, feed.xml and sitemap.xml. GitHub Pages serves the result.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head" /></marker></defs>
+  ${box(8, 8, 164, 58, "Claude Code", "npm run add-update", "ai")}
+  ${box(188, 8, 164, 58, "GitHub Action", "nightly: sync + rebuild", "ai")}
+  ${arrow(90, 66, 90, 102)}${arrow(270, 66, 270, 102)}
+  ${box(8, 104, 164, 46, "updates.json")}
+  ${box(188, 104, 164, 46, "github.json")}
+  ${arrow(90, 150, 90, 186)}${arrow(270, 150, 270, 186)}
+  ${box(8, 188, 344, 58, "data/*.json", "profile · projects · updates · github")}
+  ${arrow(180, 246, 180, 284)}<text x="192" y="270" class="note">npm run build</text>
+  ${box(8, 286, 344, 58, "scripts/build.mjs", "check.mjs validates the data first")}
+  ${arrow(62, 344, 62, 380)}${arrow(180, 344, 180, 380)}${arrow(298, 344, 298, 380)}
+  ${box(8, 382, 108, 58, "index.html", "+ 3 pages", "out")}
+  ${box(126, 382, 108, 58, "feed.xml", "RSS", "out")}
+  ${box(244, 382, 108, 58, "sitemap.xml", "+ robots.txt", "out")}
+  <text x="180" y="476" class="note mid">GitHub Pages serves the files from main</text>
+</svg>`;
+
+const caseHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${seoHead({ title: `${cs.title} | ${profile.name}`, description: cs.description, path: "/how-this-site-works.html" })}
+${analytics}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--ink:#0D1117;--ink-2:#161D2B;--ink-3:#222C3F;--gold:#C8A96E;--gold-light:#E8CFA0;--text:#E8EDF5;--dim:#97A3BA;--border:rgba(255,255,255,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font:16px/1.65 'DM Sans',system-ui,sans-serif}
+  a{color:var(--gold-light)}
+  main{max-width:780px;margin:0 auto;padding:28px 24px 48px}
+  .back{font-size:.9rem}
+  .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700;margin-top:28px}
+  h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;margin:8px 0 12px}
+  h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.9rem;margin:44px 0 10px}
+  p{color:var(--dim);margin-bottom:12px}
+  p strong{color:var(--text)}
+  .lede{font-size:1.12rem}
+  .card{background:var(--ink-2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:12px 0}
+  .diagram{display:block;width:100%;max-width:520px;margin:16px auto 0;height:auto}
+  .diagram .node rect{fill:var(--ink-2);stroke:rgba(255,255,255,.18)}
+  .diagram .node.ai rect{stroke:var(--gold)}
+  .diagram .node.out rect{fill:var(--ink-3)}
+  .diagram .label{fill:var(--text);font:700 14px 'DM Sans',system-ui,sans-serif;text-anchor:middle}
+  .diagram .sub{fill:var(--dim);font:12px 'DM Sans',system-ui,sans-serif;text-anchor:middle}
+  .diagram .note{fill:var(--gold-light);font:12px 'DM Sans',system-ui,sans-serif}
+  .diagram .note.mid{text-anchor:middle}
+  .diagram .edge{stroke:var(--gold);stroke-width:1.5}
+  .diagram .head{fill:var(--gold)}
+  .times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .times div{background:var(--ink-2);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .times b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:2.2rem;color:var(--gold-light);line-height:1.1}
+  .times span{display:block;color:var(--text);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+  .times p{font-size:.92rem;margin:8px 0 0}
+  ol.copy{list-style:none;counter-reset:c;display:grid;gap:12px;margin-top:12px}
+  ol.copy li{counter-increment:c;background:var(--ink-2);border:1px solid var(--border);border-radius:12px;padding:16px 18px 16px 56px;position:relative}
+  ol.copy li::before{content:counter(c);position:absolute;left:18px;top:14px;font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--gold)}
+  ol.copy b{display:block;color:var(--text);margin-bottom:2px}
+  ol.copy p{margin:0;font-size:.95rem}
+  footer{border-top:1px solid var(--border);margin-top:48px;padding-top:20px;font-size:.88rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  @media (max-width:640px){main{padding:20px 16px 40px}.times{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← ${esc(profile.name)}</a>
+  <p class="eyebrow">AI case study</p>
+  <h1>${esc(cs.title)}</h1>
+  <p class="lede">${esc(cs.description)}</p>
+
+  <h2>The problem</h2>
+  <p>${esc(cs.problem)}</p>
+  <div class="card"><p><strong>Goal:</strong> ${esc(cs.goal)}</p></div>
+
+  <h2>How it works</h2>
+  <p>Every piece of content is a JSON file. A build script turns the files into the pages, so neither people nor AI ever edit HTML by hand.</p>
+  ${diagram}
+
+  <h2>The exact prompts</h2>
+  <p>The site was built and is run with Claude Code, one sprint prompt at a time. Every prompt is saved word for word, with the project rules Claude follows.</p>
+  <p><a href="${esc(cs.promptsUrl)}" target="_blank" rel="noopener">Read the sprint prompts ↗</a> · <a href="https://github.com/ParthShuklaa/parthshuklaa.github.io/blob/main/CLAUDE.md" target="_blank" rel="noopener">CLAUDE.md house rules ↗</a></p>
+${hasTimes ? `
+  <h2>Time saved</h2>
+  <p>${esc(ts.task)}.</p>
+  <div class="times">
+    <div><span>Before</span><b>${esc(ts.before)}</b>${ts.beforeSteps ? `<p>${esc(ts.beforeSteps)}</p>` : ""}</div>
+    <div><span>After</span><b>${esc(ts.after)}</b>${ts.afterSteps ? `<p>${esc(ts.afterSteps)}</p>` : ""}</div>
+  </div>` : ""}
+
+  <h2>What a team can copy</h2>
+  <p>The same pattern works for any team adopting AI for routine content and reporting work:</p>
+  <ol class="copy">${cs.copyThis.map((c) => `<li><b>${esc(c.title)}</b><p>${esc(c.body)}</p></li>`).join("")}</ol>
+
+  <footer>
+    <span>© ${new Date().getFullYear()} ${esc(profile.name)}</span>
+    <span><a href="./">Home</a> · <a href="./#contact">Contact</a></span>
+  </footer>
+</main>
+</body>
+</html>
+`;
+
 const rssItems = updates
   .slice(0, 20)
   .map((u) => `  <item>
@@ -444,16 +591,30 @@ ${rssItems}
 </rss>
 `;
 
+// resume-lines.html is unlisted (noindex), so it is left out of the sitemap.
+const today = new Date().toISOString().slice(0, 10);
+const sitemapPaths = ["/", "/how-this-site-works.html", "/trainer-profile.html"];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${esc(profile.siteUrl)}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>
+${sitemapPaths.map((p) => `  <url><loc>${esc(profile.siteUrl)}${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 </urlset>
+`;
+
+const robots = `User-agent: *
+Allow: /
+
+Sitemap: ${profile.siteUrl}/sitemap.xml
 `;
 
 writeFileSync(new URL("../index.html", import.meta.url), html);
 writeFileSync(new URL("../trainer-profile.html", import.meta.url), trainerHtml);
 writeFileSync(new URL("../resume-lines.html", import.meta.url), resumeHtml);
+writeFileSync(new URL("../how-this-site-works.html", import.meta.url), caseHtml);
+writeFileSync(new URL("../robots.txt", import.meta.url), robots);
 writeFileSync(new URL("../feed.xml", import.meta.url), rss);
 writeFileSync(new URL("../sitemap.xml", import.meta.url), sitemap);
 console.log(`Built index.html (${updates.length} updates, ${projects.length} projects, ${(github.repos || []).length} repos), trainer-profile.html, resume-lines.html (${withLines.length} lines), feed.xml, sitemap.xml`);
+console.log(`Also built how-this-site-works.html and robots.txt. Analytics: ${profile.goatcounterCode ? "on (" + profile.goatcounterCode + ")" : "off (goatcounterCode is empty)"}`);
+if (!hasTimes) console.log('Note: case-study.json timeSaved.before/after are empty, so the "Time saved" section is hidden.');
+if (!existsSync(new URL("../og-image.png", import.meta.url))) console.log("Note: og-image.png is missing. Run: npm run og-image");
 if (!tpReady) console.log(`Note: ${tpUrl || "trainerProfileUrl"} not found, so the "Download trainer profile (PDF)" link is hidden. Save the PDF, then rebuild.`);

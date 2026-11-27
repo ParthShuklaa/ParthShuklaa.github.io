@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How this site runs on AI | Parth Shukla</title>
+<meta name="description" content="How a personal site turns JSON files, a nightly GitHub Action and Claude Code into one always-current link, and what a team can copy for its own AI adoption." />
+<link rel="canonical" href="https://parthshuklaa.github.io/how-this-site-works.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Parth Shukla" />
+<meta property="og:title" content="How this site runs on AI | Parth Shukla" />
+<meta property="og:description" content="How a personal site turns JSON files, a nightly GitHub Action and Claude Code into one always-current link, and what a team can copy for its own AI adoption." />
+<meta property="og:url" content="https://parthshuklaa.github.io/how-this-site-works.html" />
+<meta property="og:image" content="https://parthshuklaa.github.io/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Parth Shukla, AI Transformation Lead. 10,000+ professionals trained. Microsoft Certified: AI Transformation Leader (AB-731)." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How this site runs on AI | Parth Shukla" />
+<meta name="twitter:description" content="How a personal site turns JSON files, a nightly GitHub Action and Claude Code into one always-current link, and what a team can copy for its own AI adoption." />
+<meta name="twitter:image" content="https://parthshuklaa.github.io/og-image.png" />
+<meta name="twitter:image:alt" content="Parth Shukla, AI Transformation Lead. 10,000+ professionals trained. Microsoft Certified: AI Transformation Leader (AB-731)." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--ink:#0D1117;--ink-2:#161D2B;--ink-3:#222C3F;--gold:#C8A96E;--gold-light:#E8CFA0;--text:#E8EDF5;--dim:#97A3BA;--border:rgba(255,255,255,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font:16px/1.65 'DM Sans',system-ui,sans-serif}
+  a{color:var(--gold-light)}
+  main{max-width:780px;margin:0 auto;padding:28px 24px 48px}
+  .back{font-size:.9rem}
+  .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700;margin-top:28px}
+  h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;margin:8px 0 12px}
+  h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.9rem;margin:44px 0 10px}
+  p{color:var(--dim);margin-bottom:12px}
+  p strong{color:var(--text)}
+  .lede{font-size:1.12rem}
+  .card{background:var(--ink-2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:12px 0}
+  .diagram{display:block;width:100%;max-width:520px;margin:16px auto 0;height:auto}
+  .diagram .node rect{fill:var(--ink-2);stroke:rgba(255,255,255,.18)}
+  .diagram .node.ai rect{stroke:var(--gold)}
+  .diagram .node.out rect{fill:var(--ink-3)}
+  .diagram .label{fill:var(--text);font:700 14px 'DM Sans',system-ui,sans-serif;text-anchor:middle}
+  .diagram .sub{fill:var(--dim);font:12px 'DM Sans',system-ui,sans-serif;text-anchor:middle}
+  .diagram .note{fill:var(--gold-light);font:12px 'DM Sans',system-ui,sans-serif}
+  .diagram .note.mid{text-anchor:middle}
+  .diagram .edge{stroke:var(--gold);stroke-width:1.5}
+  .diagram .head{fill:var(--gold)}
+  .times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .times div{background:var(--ink-2);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .times b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:2.2rem;color:var(--gold-light);line-height:1.1}
+  .times span{display:block;color:var(--text);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+  .times p{font-size:.92rem;margin:8px 0 0}
+  ol.copy{list-style:none;counter-reset:c;display:grid;gap:12px;margin-top:12px}
+  ol.copy li{counter-increment:c;background:var(--ink-2);border:1px solid var(--border);border-radius:12px;padding:16px 18px 16px 56px;position:relative}
+  ol.copy li::before{content:counter(c);position:absolute;left:18px;top:14px;font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--gold)}
+  ol.copy b{display:block;color:var(--text);margin-bottom:2px}
+  ol.copy p{margin:0;font-size:.95rem}
+  footer{border-top:1px solid var(--border);margin-top:48px;padding-top:20px;font-size:.88rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  @media (max-width:640px){main{padding:20px 16px 40px}.times{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Parth Shukla</a>
+  <p class="eyebrow">AI case study</p>
+  <h1>How this site runs on AI</h1>
+  <p class="lede">How a personal site turns JSON files, a nightly GitHub Action and Claude Code into one always-current link, and what a team can copy for its own AI adoption.</p>
+
+  <h2>The problem</h2>
+  <p>My work was scattered across 100+ GitHub repos and 4 platforms (LinkedIn, GitHub, X and Instagram). Anyone who wanted to see what I do had to search all of them, and nothing showed what was current.</p>
+  <div class="card"><p><strong>Goal:</strong> One link for everything: latest updates, weekly projects, services, experience and certifications, kept current without hand-editing HTML.</p></div>
+
+  <h2>How it works</h2>
+  <p>Every piece of content is a JSON file. A build script turns the files into the pages, so neither people nor AI ever edit HTML by hand.</p>
+  <svg class="diagram" viewBox="0 0 360 500" role="img" aria-labelledby="dg-title dg-desc">
+  <title id="dg-title">How this site is built</title>
+  <desc id="dg-desc">Claude Code adds entries to updates.json. A nightly GitHub Action syncs repos into github.json and rebuilds. All data/*.json files go through scripts/build.mjs, which writes index.html and the other pages, feed.xml and sitemap.xml. GitHub Pages serves the result.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head" /></marker></defs>
+  <g class="node ai"><rect x="8" y="8" width="164" height="58" rx="10" /><text x="90" y="34" class="label">Claude Code</text><text x="90" y="52" class="sub">npm run add-update</text></g>
+  <g class="node ai"><rect x="188" y="8" width="164" height="58" rx="10" /><text x="270" y="34" class="label">GitHub Action</text><text x="270" y="52" class="sub">nightly: sync + rebuild</text></g>
+  <line x1="90" y1="66" x2="90" y2="102" class="edge" marker-end="url(#arrow)" /><line x1="270" y1="66" x2="270" y2="102" class="edge" marker-end="url(#arrow)" />
+  <g class="node "><rect x="8" y="104" width="164" height="46" rx="10" /><text x="90" y="132" class="label">updates.json</text></g>
+  <g class="node "><rect x="188" y="104" width="164" height="46" rx="10" /><text x="270" y="132" class="label">github.json</text></g>
+  <line x1="90" y1="150" x2="90" y2="186" class="edge" marker-end="url(#arrow)" /><line x1="270" y1="150" x2="270" y2="186" class="edge" marker-end="url(#arrow)" />
+  <g class="node "><rect x="8" y="188" width="344" height="58" rx="10" /><text x="180" y="214" class="label">data/*.json</text><text x="180" y="232" class="sub">profile · projects · updates · github</text></g>
+  <line x1="180" y1="246" x2="180" y2="284" class="edge" marker-end="url(#arrow)" /><text x="192" y="270" class="note">npm run build</text>
+  <g class="node "><rect x="8" y="286" width="344" height="58" rx="10" /><text x="180" y="312" class="label">scripts/build.mjs</text><text x="180" y="330" class="sub">check.mjs validates the data first</text></g>
+  <line x1="62" y1="344" x2="62" y2="380" class="edge" marker-end="url(#arrow)" /><line x1="180" y1="344" x2="180" y2="380" class="edge" marker-end="url(#arrow)" /><line x1="298" y1="344" x2="298" y2="380" class="edge" marker-end="url(#arrow)" />
+  <g class="node out"><rect x="8" y="382" width="108" height="58" rx="10" /><text x="62" y="408" class="label">index.html</text><text x="62" y="426" class="sub">+ 3 pages</text></g>
+  <g class="node out"><rect x="126" y="382" width="108" height="58" rx="10" /><text x="180" y="408" class="label">feed.xml</text><text x="180" y="426" class="sub">RSS</text></g>
+  <g class="node out"><rect x="244" y="382" width="108" height="58" rx="10" /><text x="298" y="408" class="label">sitemap.xml</text><text x="298" y="426" class="sub">+ robots.txt</text></g>
+  <text x="180" y="476" class="note mid">GitHub Pages serves the files from main</text>
+</svg>
+
+  <h2>The exact prompts</h2>
+  <p>The site was built and is run with Claude Code, one sprint prompt at a time. Every prompt is saved word for word, with the project rules Claude follows.</p>
+  <p><a href="https://github.com/ParthShuklaa/parthshuklaa.github.io/blob/main/docs/SPRINT-PROMPTS.md" target="_blank" rel="noopener">Read the sprint prompts ↗</a> · <a href="https://github.com/ParthShuklaa/parthshuklaa.github.io/blob/main/CLAUDE.md" target="_blank" rel="noopener">CLAUDE.md house rules ↗</a></p>
+
+
+  <h2>What a team can copy</h2>
+  <p>The same pattern works for any team adopting AI for routine content and reporting work:</p>
+  <ol class="copy"><li><b>Keep content in data files, not pages</b><p>One structured source of truth (JSON) that people and AI can both edit safely. Pages are generated from it.</p></li><li><b>Give the AI written house rules</b><p>A CLAUDE.md file says what Claude may edit, what it must never touch, and how to check its work. Every session follows the same rules.</p></li><li><b>Validate before anything goes live</b><p>A check script rejects bad dates, broken links and badly formatted data, so an AI mistake fails the build instead of reaching the live site.</p></li><li><b>Automate the sync, not the judgement</b><p>A nightly GitHub Action pulls new repos from where the work already happens. Deciding what to publish stays with a person.</p></li><li><b>Keep a human approval step</b><p>Claude drafts the change and shows the diff and a preview command. Nothing is committed until a person says OK.</p></li><li><b>Write prompts as sprint stories and keep them</b><p>Each sprint prompt lists user stories and acceptance checks. Saved prompts are reusable, reviewable and easy to hand to a colleague.</p></li></ol>
+
+  <footer>
+    <span>© 2026 Parth Shukla</span>
+    <span><a href="./">Home</a> · <a href="./#contact">Contact</a></span>
+  </footer>
+</main>
+</body>
+</html>

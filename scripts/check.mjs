@@ -11,6 +11,12 @@ for (const k of ["name", "headline", "intro", "email", "siteUrl"]) if (!p[k]) er
 if (p.bookingUrl && !/^https:\/\//.test(p.bookingUrl)) errors.push("profile.json: bookingUrl must be empty or start with https://");
 if (!p.trainer?.positioning || !p.trainer?.topics?.length || !p.trainer?.formats?.length) errors.push("profile.json: trainer needs positioning, topics and formats");
 for (const v of p.trainer?.proofStats || []) if (!p.stats.some((s) => s.value === v)) errors.push(`profile.json: trainer.proofStats value "${v}" is not in stats`);
+// GoatCounter code is the subdomain part of <code>.goatcounter.com; empty turns analytics off.
+if (p.goatcounterCode && !/^[a-z0-9-]+$/.test(p.goatcounterCode)) errors.push("profile.json: goatcounterCode must be the code only (lowercase letters, digits, hyphens), not a URL");
+if (!p.ogImageAlt) errors.push("profile.json: missing ogImageAlt");
+const cs = read("case-study.json");
+for (const k of ["title", "description", "problem", "goal", "promptsUrl"]) if (!cs[k]) errors.push(`case-study.json: missing ${k}`);
+if (!cs.copyThis?.length) errors.push("case-study.json: copyThis needs at least one item");
 // Resume line format: <Project> | <stack> | <Mon YYYY> | <repo link> – <problem, what it does, one measurable detail>
 const RESUME_LINE = /^[^|]+ \| [^|]+ \| (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \| \S+ – .+$/;
 read("updates.json").forEach((u, i) => {

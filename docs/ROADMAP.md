@@ -1,33 +1,33 @@
 # Roadmap
 
-Status as of 26 Nov 2026. `[x]` done, `[~]` partly done, `[ ]` not started.
+Status as of 27 Nov 2026. `[x]` done, `[~]` built but waiting on an input, `[-]` deferred.
 
 ## Sprint 1 (27 Nov)
 
 - [x] **US-01 Hero**: name, headline, subhead, intro, badge, CTAs and 4 stats, all from `data/profile.json`.
-- [x] **US-02 Sticky nav**: `position:sticky` nav with section links; on mobile the logo and button hide and links scroll sideways.
-- [x] **US-03 JSON data**: `data/profile.json`, `projects.json`, `updates.json`, `github.json`; `scripts/check.mjs` validates them before every build.
-- [x] **US-08 Project cards**: number, ship date, problem, summary, stack tags and repo/demo links from `data/projects.json`.
-- [x] **US-10 Services**: 4 service cards with tags from `profile.services`.
-- [~] **US-15 Certs with verify links**: cards render a "Verify" link when `verifyUrl` is set. Only 2 of 6 certs have one, and both point to the same Microsoft Learn transcript. Missing: AWS AI Practitioner, Anthropic courses.
+- [x] **US-02 Sticky nav**: nav labels match section headings (Updates, Projects, Services, About, Contact); anchors checked at desktop and 375 px.
+- [x] **US-03 JSON data**: `data/*.json`; `scripts/check.mjs` validates them before every build.
+- [x] **US-08 Project cards**: P01 shipped, P02 in progress (start and target dates); repos with a card are not listed twice.
+- [x] **US-10 Services**: 4 service cards from `profile.services`.
+- [~] **US-15 Certs with verify links**: renders a "Verify" link when `verifyUrl` is set. Waiting on correct URLs: the two Microsoft certs share one transcript URL; AWS, Anthropic and the 2021 Microsoft certs have none.
 
 ## Sprint 2 (28–29 Nov)
 
-- [x] **US-04 Updates feed**: latest 6 updates as cards, the rest in a "See all" toggle, from `data/updates.json`.
-- [x] **US-05 Add update via Claude**: `npm run add-update` validates and rebuilds; `CLAUDE.md` documents it for Claude.
-- [x] **US-06 RSS feed.xml**: built from the latest 20 updates and linked in `<head>` and the Updates section.
-- [x] **US-07 Nightly GitHub Action -> data/github.json**: `.github/workflows/site.yml` runs nightly (20:17 UTC) and on data/script pushes, syncs repos, validates, rebuilds and commits. `site-bot` commits on 25 and 26 Nov show it working.
+- [x] **US-04 Updates feed**: latest 6 updates as cards, the rest in a "See all" toggle.
+- [x] **US-05 Add update via Claude**: `npm run add-update` validates and rebuilds (Windows path bug fixed 26 Nov).
+- [x] **US-06 RSS feed.xml**: latest 20 updates, linked in `<head>` and the Updates section.
+- [x] **US-07 Nightly GitHub Action -> data/github.json**: syncs repos, validates, rebuilds and commits nightly.
 
 ## Sprint 3 (30 Nov – 2 Dec)
 
-- [~] **US-09 Resume lines**: every project has a `resumeLine` and `npm run resume-lines` prints them. Nothing shows them on the site yet, if that is in scope.
-- [x] **US-11 Readiness check link**: hero CTA "AI readiness check" links to `profile.readinessCheckUrl` (the GitHub repo; no live demo URL yet).
-- [~] **US-12 Booking link**: "Book a call" buttons exist, but `bookingUrl` is a `mailto:` link, not a booking page.
-- [ ] **US-13 Trainer profile PDF**: `profile.trainerProfileUrl` exists but is empty, and nothing renders it.
+- [x] **US-09 Resume lines**: `resumeLine` on every project in the agreed format (checked by `check.mjs`); unlisted `resume-lines.html` with copy buttons.
+- [~] **US-11 Readiness check link**: hero button links to the GitHub repo. Waiting on the live URL of P01.
+- [~] **US-12 Booking link**: every "Book a call" uses `bookingUrl` in a new tab, with email as the fallback. Waiting on the Google Calendar appointment link.
+- [~] **US-13 Trainer profile PDF**: `trainer-profile.html` prints to one A4 page. Waiting on `trainer-profile.pdf` being saved; the Services link appears once it exists.
 
 ## Sprint 4 (3–4 Dec)
 
-- [ ] **US-16 Analytics**: no analytics script.
-- [~] **US-17 Open Graph + sitemap**: OG and Twitter title/description/url tags and `sitemap.xml` exist. Missing: `og:image`, and `robots.txt` pointing to the sitemap.
-- [ ] **US-18 /how-this-site-works page**: not started. `sitemap.xml` only lists `/`.
-- [ ] **US-14 Embeds**: only if time is left.
+- [~] **US-16 Analytics**: GoatCounter loader built (no cookies, no banner, skips localhost and private networks). Waiting on the GoatCounter code.
+- [x] **US-17 Open Graph + sitemap**: title, description, canonical, Open Graph and Twitter tags on every page; `og-image.png` (1200x630) exported by `npm run og-image`; `sitemap.xml` and `robots.txt`. Test with LinkedIn Post Inspector after deploy.
+- [~] **US-18 /how-this-site-works page**: problem, goal, architecture diagram, prompts (`docs/SPRINT-PROMPTS.md`) and what a team can copy. Waiting on the before/after numbers; the "Time saved" section is hidden until they are in `data/case-study.json`.
+- [-] **US-14 Embeds**: deferred.

@@ -7,6 +7,7 @@
     "build": "node scripts/check.mjs && node scripts/build.mjs",
     "sync": "node scripts/sync-github.mjs",
     "add-update": "node scripts/add-update.mjs",
-    "resume-lines": "node scripts/resume-lines.mjs"
+    "resume-lines": "node scripts/resume-lines.mjs",
+    "og-image": "node scripts/og-image.mjs"
   }
 }

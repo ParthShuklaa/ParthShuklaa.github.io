@@ -1,0 +1,22 @@
+{
+  "title": "How this site runs on AI",
+  "description": "How a personal site turns JSON files, a nightly GitHub Action and Claude Code into one always-current link, and what a team can copy for its own AI adoption.",
+  "problem": "My work was scattered across 100+ GitHub repos and 4 platforms (LinkedIn, GitHub, X and Instagram). Anyone who wanted to see what I do had to search all of them, and nothing showed what was current.",
+  "goal": "One link for everything: latest updates, weekly projects, services, experience and certifications, kept current without hand-editing HTML.",
+  "promptsUrl": "https://github.com/ParthShuklaa/parthshuklaa.github.io/blob/main/docs/SPRINT-PROMPTS.md",
+  "timeSaved": {
+    "task": "Adding one update (for example a new LinkedIn post) to the site",
+    "before": "",
+    "after": "",
+    "beforeSteps": "",
+    "afterSteps": "Paste the link and a one-line summary to Claude Code. It runs npm run add-update, shows the diff and commits after approval."
+  },
+  "copyThis": [
+    { "title": "Keep content in data files, not pages", "body": "One structured source of truth (JSON) that people and AI can both edit safely. Pages are generated from it." },
+    { "title": "Give the AI written house rules", "body": "A CLAUDE.md file says what Claude may edit, what it must never touch, and how to check its work. Every session follows the same rules." },
+    { "title": "Validate before anything goes live", "body": "A check script rejects bad dates, broken links and badly formatted data, so an AI mistake fails the build instead of reaching the live site." },
+    { "title": "Automate the sync, not the judgement", "body": "A nightly GitHub Action pulls new repos from where the work already happens. Deciding what to publish stays with a person." },
+    { "title": "Keep a human approval step", "body": "Claude drafts the change and shows the diff and a preview command. Nothing is committed until a person says OK." },
+    { "title": "Write prompts as sprint stories and keep them", "body": "Each sprint prompt lists user stories and acceptance checks. Saved prompts are reusable, reviewable and easy to hand to a colleague." }
+  ]
+}

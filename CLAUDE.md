@@ -4,7 +4,10 @@ Parth Shukla's personal site and single point of contact, served by GitHub Pages
 
 ## Content and build
 
-- Content lives in `data/*.json`. `scripts/build.mjs` renders it into `index.html`, `feed.xml` and `sitemap.xml`. Prefer editing JSON over HTML; never hand-edit those three generated files.
+- Content lives in `data/*.json`. `scripts/build.mjs` renders it into `index.html`, `trainer-profile.html`, `resume-lines.html`, `how-this-site-works.html`, `feed.xml`, `sitemap.xml` and `robots.txt`. Prefer editing JSON over HTML; never hand-edit generated files.
+- `og-image.png` is exported from `scripts/og-image.html` with `npm run og-image` (needs Chrome or Edge). Re-run it when the name, headline, first stat or first certification changes.
+- `trainer-profile.pdf` is saved by hand from `trainer-profile.html` (Ctrl+P, A4, Save as PDF). Re-save it when profile data changes.
+- New sprint prompts go into `docs/SPRINT-PROMPTS.md`, word for word.
 - Layout or styling changes go in `scripts/build.mjs`, not in `index.html`.
 - After any data change run `npm run build` (validates data, then builds) and commit the generated files with the data.
 - To add an update: `npm run add-update -- --platform <linkedin|github|x|instagram|certification|blog|talk> --url <url> --title <title> --summary <one line>`.
