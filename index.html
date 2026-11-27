@@ -44,6 +44,7 @@
   .stat{background:var(--ink-2);border:1px solid var(--border);border-radius:12px;padding:16px}
   .stat b{display:block;font-family:'Instrument Serif',serif;font-size:2rem;font-weight:400;color:var(--gold-light)}
   .stat span{color:var(--dim);font-size:.85rem}
+  .stat small{display:block;color:var(--dim);font-size:.72rem;opacity:.85}
   section{padding:56px 0;border-top:1px solid var(--border);scroll-margin-top:64px}
   .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700}
   h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:2.2rem;margin:6px 0 8px}
@@ -55,7 +56,8 @@
   .update h3 a{color:var(--text);text-decoration:none}
   .update h3 a:hover{color:var(--gold-light)}
   .update p,.project p,.service p{color:var(--dim);font-size:.95rem}
-  .update-meta,.project-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--dim)}
+  .update-meta,.project-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.8rem;color:var(--dim)}
+  .project-top span:last-child{text-align:right}
   .pill{padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
   .p-linkedin{background:#0A66C2;color:#fff}.p-github{background:#2b3137;color:#fff;border:1px solid #444}.p-x{background:#000;color:#fff;border:1px solid #444}
   .p-instagram{background:#C13584;color:#fff}.p-cert{background:var(--gold);color:var(--ink)}.p-blog,.p-talk{background:var(--ink-3);color:var(--text)}
@@ -80,16 +82,12 @@
   .cert b{font-weight:500}.cert small{color:var(--dim)}
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
   .skills h3{font-size:.95rem;color:var(--gold-light);margin-bottom:8px}
-  form{display:grid;gap:12px;max-width:620px}
-  label{display:grid;gap:6px;font-size:.88rem;color:var(--dim)}
-  input,select,textarea{font:inherit;color:var(--text);background:var(--ink-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
-  textarea{min-height:120px}
-  .contact{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-  .contact-list{display:grid;gap:10px;align-content:start}
-  .contact-list a{color:var(--text);text-decoration:none;background:var(--ink-2);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+  .contact-meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--dim);font-size:.92rem}
   footer{border-top:1px solid var(--border);padding:28px 0;color:var(--dim);font-size:.85rem}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  @media (max-width:760px){.grid-2{grid-template-columns:1fr}nav .btn{display:none}.logo{display:none}nav .wrap{justify-content:flex-start}.nav-links{gap:14px;overflow-x:auto;white-space:nowrap}.nav-links a{font-size:.72rem;letter-spacing:.03em}.stats{grid-template-columns:repeat(2,1fr)}.tl,.contact{grid-template-columns:1fr}.gh-list li{grid-template-columns:1fr}header.hero{padding-top:40px}}
+  .footer-links{display:flex;flex-wrap:wrap;gap:16px}
+  @media (max-width:760px){.wrap{padding:0 16px}.grid-2{grid-template-columns:1fr}nav .btn{display:none}.logo{display:none}nav .wrap{justify-content:flex-start}.nav-links{gap:14px;overflow-x:auto;white-space:nowrap}.nav-links a{font-size:.72rem;letter-spacing:.03em}.stats{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:1fr}.gh-list li{grid-template-columns:1fr}header.hero{padding-top:40px}}
 </style>
 </head>
 <body>
@@ -112,14 +110,18 @@
     <a class="btn btn-ghost" href="#projects">View projects</a>
     <a class="btn btn-ghost" href="https://github.com/ParthShuklaa/ai-adoption-readiness-check" target="_blank" rel="noopener">AI readiness check ↗</a>
   </div>
-  <div class="stats"><div class="stat"><b>10,000+</b><span>Professionals trained</span></div><div class="stat"><b>100+</b><span>Enterprise cohorts in 3 years</span></div><div class="stat"><b>13+</b><span>Years in tech training &amp; consulting</span></div><div class="stat"><b>4.5+/5</b><span>Learner feedback</span></div></div>
+  <div class="stats"><div class="stat"><b>10,000+</b><span>Professionals trained</span></div><div class="stat"><b>100+</b><span>Enterprise cohorts in 3 years</span></div><div class="stat"><b>13+</b><span>Years in tech training &amp; consulting</span></div><div class="stat"><b>4.5+/5</b><span>Learner feedback</span><small>avg. cohort CSAT</small></div></div>
 </div></header>
 
 <section id="updates"><div class="wrap">
-  <p class="eyebrow">Latest</p>
-  <h2>Updates from everywhere</h2>
+  <p class="eyebrow">Updates from everywhere</p>
+  <h2>Updates</h2>
   <p class="lead">Posts, projects, certifications and sessions from LinkedIn, GitHub and beyond, in one place. <a href="feed.xml">Subscribe via RSS</a>.</p>
   <div class="grid"><article class="update">
+      <div class="update-meta"><span class="pill p-github">GitHub</span><time datetime="2026-11-26">26 Nov 2026</time></div>
+      <h3><a href="https://github.com/ParthShuklaa/trainer-skills-for-claude" target="_blank" rel="noopener">Started Project 2: Trainer Skills for Claude – first skill (lab-notebook-builder) pushed</a></h3>
+      <p>Open-source Claude Agent Skills that build runnable lab notebooks, assessments and cohort reports.</p>
+    </article><article class="update">
       <div class="update-meta"><span class="pill p-github">GitHub</span><time datetime="2026-11-25">25 Nov 2026</time></div>
       <h3><a href="https://github.com/ParthShuklaa/ai-adoption-readiness-check" target="_blank" rel="noopener">Shipped: AI Adoption Readiness Check</a></h3>
       <p>Project 1 of my weekly Claude build series: a 15-question assessment that writes a 90-day AI rollout roadmap.</p>
@@ -132,10 +134,20 @@
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <p class="eyebrow">Built in public</p>
-  <h2>One AI project a week</h2>
+  <p class="eyebrow">One AI project a week</p>
+  <h2>Projects</h2>
   <p class="lead">Each project is a real business use case built with Claude, Copilot or Azure AI, open source on GitHub.</p>
   <div class="grid"><article class="project">
+      <div class="project-top"><span class="project-no">P02</span><span>In progress · started <time datetime="2026-11-26">26 Nov 2026</time> · ship target <time datetime="2026-12-11">11 Dec 2026</time></span></div>
+      <h3>Trainer Skills for Claude</h3>
+      <p class="problem">AI-made training labs often fail in the room (blanks, code that doesn't run).</p>
+      <p>Open-source Claude Agent Skills that build runnable lab notebooks, assessments and cohort reports.</p>
+      <div class="tags"><span>Claude Code</span><span>Agent Skills</span><span>Jupyter</span></div>
+      <div class="project-links">
+        <a href="https://github.com/ParthShuklaa/trainer-skills-for-claude" target="_blank" rel="noopener">Code on GitHub ↗</a>
+        
+      </div>
+    </article><article class="project">
       <div class="project-top"><span class="project-no">P01</span><time datetime="2026-11-25">Shipped 25 Nov 2026</time></div>
       <h3>AI Adoption Readiness Check</h3>
       <p class="problem">Teams buy AI licences, but adoption stalls without a plan.</p>
@@ -146,19 +158,19 @@
         
       </div>
     </article></div>
-  <ul class="gh-list"><li><a href="https://github.com/ParthShuklaa/ai-adoption-readiness-check" target="_blank" rel="noopener">ai-adoption-readiness-check</a><span>Answer 15 questions, get an AI adoption readiness score and a 90-day Copilot / Claude rollout roadmap. Built with Claude API + Next.js.</span><time datetime="2026-11-25T07:59:44Z">updated 25 Nov 2026</time></li></ul>
+  
 </div></section>
 
 <section id="services"><div class="wrap">
-  <p class="eyebrow">Work with me</p>
-  <h2>How I help teams adopt AI</h2>
+  <p class="eyebrow">How I help teams adopt AI</p>
+  <h2>Services</h2>
   <p class="lead">Open to AI Transformation roles, consulting and training engagements.</p>
   <div class="grid grid-2"><article class="service"><h3>AI Adoption Consulting</h3><p>Discovery, use-case prioritisation, business value and ROI, responsible AI guardrails and a 90-day rollout plan for Copilot, Claude or AI agents.</p><div class="tags"><span>AI strategy</span><span>Change management</span><span>Governance</span></div></article><article class="service"><h3>Copilot &amp; Claude Workshops</h3><p>Hands-on, role-based sessions for leaders, managers, admins and engineers: Microsoft 365 Copilot, Copilot Studio agents, GitHub Copilot, Claude and Claude Code.</p><div class="tags"><span>M365 Copilot</span><span>Copilot Studio</span><span>Claude</span></div></article><article class="service"><h3>AI Skilling Programmes</h3><p>Multi-week enterprise programmes with learning journeys, labs, capstones and pre/mid/final assessments that prove progress. GenAI, RAG, agents, data engineering.</p><div class="tags"><span>Learning design</span><span>GenAI &amp; RAG</span><span>Assessments</span></div></article><article class="service"><h3>Certification Cohorts</h3><p>Exam-focused cohorts for Microsoft, AWS and Anthropic AI credentials, built around real business scenarios rather than memorisation.</p><div class="tags"><span>Microsoft</span><span>AWS</span><span>Anthropic</span></div></article></div>
 </div></section>
 
 <section id="about"><div class="wrap">
-  <p class="eyebrow">Experience</p>
-  <h2>13+ years where technology meets people</h2>
+  <p class="eyebrow">13+ years where technology meets people</p>
+  <h2>About</h2>
   <div class="timeline"><div class="tl"><div class="period">Nov 2026 – Present</div><div><h3>Independent AI Transformation &amp; Skilling Consultant</h3><p class="org">Self-employed · India</p><ul><li>Advising enterprises and training partners on Microsoft 365 Copilot and agentic AI adoption</li><li>Delivering Copilot administration, Copilot Studio agent and GenAI development-readiness programmes</li><li>Building one open-source Claude project a week, in public</li></ul></div></div><div class="tl"><div class="period">Feb 2023 – Nov 2026</div><div><h3>Technology Program Leader, Enterprise B2B (AI &amp; Engineering)</h3><p class="org">Great Learning · Gurugram</p><ul><li>Led 100+ enterprise cohorts in 3 years for global banks, Big 4 firms, product companies and top Indian IT services firms, supporting ~INR 50 Cr in annual B2B revenue</li><li>Ran discovery, AI upskilling roadmaps and Copilot / GenAI adoption plans with client L&amp;D and delivery leaders</li><li>Built reusable AI labs and capstone kits (RAG, multimodal RAG, LLM-as-a-Judge, LangSmith) used across cohorts</li></ul></div></div><div class="tl"><div class="period">Feb 2020 – Mar 2023</div><div><h3>Independent Skilling Consultant &amp; Training Lead</h3><p class="org">Self-employed · India</p><ul><li>Strategic skilling consultancy and customised Microsoft technology training for organisations</li><li>Technical bootcamps and workshops for professionals moving into cloud and emerging roles</li></ul></div></div><div class="tl"><div class="period">Jan 2019 – Feb 2023</div><div><h3>Senior Subject Matter Expert</h3><p class="org">Microsoft IT Academy · Delhi</p><ul><li>Corporate training, bootcamps and certification workshops on Microsoft technologies</li><li>Technical authority for curriculum development and assessment design</li></ul></div></div><div class="tl"><div class="period">Apr 2014 – Nov 2020</div><div><h3>Senior Technical Manager &amp; SME</h3><p class="org">Microsoft Student Partner Network · India</p><ul><li>Led nationwide technical enablement programmes and a network of student partners</li><li>Delivered large-scale seminars, webinars and bootcamps on the Microsoft stack</li></ul></div></div></div>
 </div></section>
 
@@ -170,40 +182,24 @@
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <p class="eyebrow">Contact</p>
-  <h2>Let's talk about your AI rollout</h2>
-  <div class="contact">
-    <form id="contact-form">
-      <label>Your name<input name="name" required /></label>
-      <label>Company / organisation<input name="company" /></label>
-      <label>I'm interested in<select name="topic">
-        <option>AI adoption consulting</option><option>Copilot / Claude workshop</option><option>AI skilling programme</option>
-        <option>Certification cohort</option><option>Full-time role</option><option>Something else</option></select></label>
-      <label>Message<textarea name="message" required></textarea></label>
-      <button class="btn btn-gold" type="submit">Send via email</button>
-      <small style="color:var(--dim)">Opens your email app with the message ready to send.</small>
-    </form>
-    <div class="contact-list">
-      <a href="mailto:parth.shukla1989@gmail.com">✉️ parth.shukla1989@gmail.com</a>
-      <a href="https://www.linkedin.com/in/parth-shukla-09205239/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/ParthShuklaa" target="_blank" rel="noopener">GitHub ↗</a>
-      <span style="color:var(--dim)">📍 Delhi NCR, India · Remote and on-site</span>
-    </div>
+  <p class="eyebrow">Let's talk about your AI rollout</p>
+  <h2>Contact</h2>
+  <div class="contact-actions">
+    <a class="btn btn-gold" href="mailto:parth.shukla1989@gmail.com">Email</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/parth-shukla-09205239/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn btn-ghost" href="mailto:parth.shukla1989@gmail.com?subject=Let%27s%20talk%20about%20AI%20adoption">Book a call</a>
+  </div>
+  <div class="contact-meta">
+    <span>✉️ parth.shukla1989@gmail.com</span>
+    <a href="https://github.com/ParthShuklaa" target="_blank" rel="noopener">GitHub ↗</a><a href="https://instagram.com/psshukla" target="_blank" rel="noopener">Instagram ↗</a>
+    <span>📍 Delhi NCR, India · Remote and on-site</span>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <span>© 2026 Parth Shukla · AI Transformation Lead</span>
-  <span>Built from JSON with a little help from Claude · last updated 26 Nov 2026</span>
+  <span class="footer-links"><a href="https://www.linkedin.com/in/parth-shukla-09205239/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/ParthShuklaa" target="_blank" rel="noopener">GitHub ↗</a><a href="https://instagram.com/psshukla" target="_blank" rel="noopener">Instagram ↗</a></span>
+  <span>Built from JSON with a little help from Claude · last updated 27 Nov 2026</span>
 </div></footer>
-
-<script>
-  document.getElementById('contact-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = new FormData(e.target);
-    var subject = 'Website enquiry: ' + f.get('topic') + (f.get('company') ? ' (' + f.get('company') + ')' : '');
-    var body = f.get('message') + '\n\n' + f.get('name') + (f.get('company') ? '\n' + f.get('company') : '');
-    window.location.href = 'mailto:parth.shukla1989@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  });
-</script>
 </body>
 </html>

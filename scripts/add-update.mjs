@@ -5,6 +5,7 @@
 // Optional: --date 2026-11-26 (defaults to today). Platforms: linkedin, github, x, instagram, certification, blog, talk
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, v, i, all) => (v.startsWith("--") ? [...acc, [v.slice(2), all[i + 1]]] : acc), [])
@@ -24,4 +25,5 @@ if (updates.some((u) => u.url === args.url)) { console.log("This URL is already 
 updates.unshift({ date, platform: args.platform, title: args.title, summary: args.summary, url: args.url });
 writeFileSync(file, JSON.stringify(updates, null, 2) + "\n");
 console.log(`Added: ${args.title}`);
-execFileSync(process.execPath, [new URL("./build.mjs", import.meta.url).pathname], { stdio: "inherit" });
+// fileURLToPath, not URL.pathname: pathname gives "/C:/..." on Windows, which Node cannot load.
+execFileSync(process.execPath, [fileURLToPath(new URL("./build.mjs", import.meta.url))], { stdio: "inherit" });

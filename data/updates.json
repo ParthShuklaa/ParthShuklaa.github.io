@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-11-26",
+    "platform": "github",
+    "title": "Started Project 2: Trainer Skills for Claude – first skill (lab-notebook-builder) pushed",
+    "summary": "Open-source Claude Agent Skills that build runnable lab notebooks, assessments and cohort reports.",
+    "url": "https://github.com/ParthShuklaa/trainer-skills-for-claude"
+  },
+  {
     "date": "2026-11-25",
     "platform": "github",
     "title": "Shipped: AI Adoption Readiness Check",

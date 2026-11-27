@@ -1,5 +1,19 @@
 [
   {
+    "id": "p02",
+    "title": "Trainer Skills for Claude",
+    "status": "in-progress",
+    "started": "2026-11-26",
+    "target": "2026-12-11",
+    "shipped": "",
+    "problem": "AI-made training labs often fail in the room (blanks, code that doesn't run).",
+    "summary": "Open-source Claude Agent Skills that build runnable lab notebooks, assessments and cohort reports.",
+    "stack": ["Claude Code", "Agent Skills", "Jupyter"],
+    "repo": "https://github.com/ParthShuklaa/trainer-skills-for-claude",
+    "demo": "",
+    "resumeLine": ""
+  },
+  {
     "id": "p01",
     "title": "AI Adoption Readiness Check",
     "shipped": "2026-11-25",
