@@ -8,9 +8,23 @@
   "location": "Delhi NCR, India · Remote and on-site",
   "email": "parth.shukla1989@gmail.com",
   "siteUrl": "https://parthshuklaa.github.io",
-  "bookingUrl": "mailto:parth.shukla1989@gmail.com?subject=Let%27s%20talk%20about%20AI%20adoption",
+  "bookingUrl": "",
+  "bookingFallbackSubject": "Let's talk about AI adoption",
   "readinessCheckUrl": "https://github.com/ParthShuklaa/ai-adoption-readiness-check",
-  "trainerProfileUrl": "",
+  "trainerProfileUrl": "trainer-profile.pdf",
+  "trainer": {
+    "positioning": "Hands-on corporate trainer and AI adoption consultant: role-based programmes that take teams from AI licences to everyday use.",
+    "proofStats": ["10,000+", "100+", "4.5+/5"],
+    "topics": [
+      "Microsoft 365 Copilot & agentic AI adoption",
+      "Claude & Claude Code",
+      "Azure / .NET full stack",
+      "Databricks data engineering",
+      "Power BI & Excel",
+      "Python"
+    ],
+    "formats": ["Online (live, instructor-led)", "In-person at your office", "Outstation delivery across India"]
+  },
   "links": {
     "linkedin": "https://www.linkedin.com/in/parth-shukla-09205239/",
     "github": "https://github.com/ParthShuklaa",

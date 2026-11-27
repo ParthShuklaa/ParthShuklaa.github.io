@@ -1,8 +1,9 @@
-// Builds index.html, feed.xml and sitemap.xml from the JSON files in data/.
+// Builds index.html, trainer-profile.html, resume-lines.html, feed.xml and sitemap.xml
+// from the JSON files in data/.
 // Edit content in data/*.json, then run: node scripts/build.mjs
 // (The GitHub Action in .github/workflows/site.yml runs this automatically.)
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
 const profile = read("profile.json");
@@ -70,6 +71,16 @@ const socialLinks = (skip = []) =>
     .filter(([k, url]) => url && !skip.includes(k))
     .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(SOCIAL_LABEL[k] || k)} ↗</a>`)
     .join("");
+
+// "Book a call": the booking page in a new tab, or an email if bookingUrl is empty.
+const bookingFallback = `mailto:${profile.email}?subject=${encodeURIComponent(profile.bookingFallbackSubject || "Let's talk")}`;
+const bookAttrs = profile.bookingUrl
+  ? `href="${esc(profile.bookingUrl)}" target="_blank" rel="noopener"`
+  : `href="${esc(bookingFallback)}"`;
+
+// The PDF link appears only once trainer-profile.pdf (or an absolute URL) exists, so it is never a dead link.
+const tpUrl = profile.trainerProfileUrl || "";
+const tpReady = /^https?:\/\//.test(tpUrl) || (tpUrl && existsSync(new URL(`../${tpUrl}`, import.meta.url)));
 
 const title = `${profile.name} | ${profile.headline}`;
 const description = `${profile.name}: ${profile.headline}. ${profile.subhead}. ${profile.stats[0].value} ${profile.stats[0].label.toLowerCase()}.`;
@@ -158,6 +169,7 @@ const html = `<!DOCTYPE html>
   .cert b{font-weight:500}.cert small{color:var(--dim)}
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
   .skills h3{font-size:.95rem;color:var(--gold-light);margin-bottom:8px}
+  .services-more{margin-top:20px}
   .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
   .contact-meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--dim);font-size:.92rem}
   footer{border-top:1px solid var(--border);padding:28px 0;color:var(--dim);font-size:.85rem}
@@ -173,7 +185,7 @@ const html = `<!DOCTYPE html>
     <li><a href="#updates">Updates</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li>
     <li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
   </ul>
-  <a class="btn btn-gold" href="${esc(profile.bookingUrl)}">Book a call</a>
+  <a class="btn btn-gold" ${bookAttrs}>Book a call</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -182,7 +194,7 @@ const html = `<!DOCTYPE html>
   <p class="subhead">${esc(profile.subhead)}</p>
   <p class="intro">${esc(profile.intro)}</p>
   <div class="cta">
-    <a class="btn btn-gold" href="${esc(profile.bookingUrl)}">Book a call</a>
+    <a class="btn btn-gold" ${bookAttrs}>Book a call</a>
     <a class="btn btn-ghost" href="#projects">View projects</a>
     <a class="btn btn-ghost" href="${esc(profile.readinessCheckUrl)}" target="_blank" rel="noopener">AI readiness check ↗</a>
   </div>
@@ -210,6 +222,7 @@ const html = `<!DOCTYPE html>
   <h2>Services</h2>
   <p class="lead">${esc(profile.availability)}.</p>
   <div class="grid grid-2">${profile.services.map((s) => `<article class="service"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p><div class="tags">${s.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div></article>`).join("")}</div>
+  ${tpReady ? `<p class="services-more"><a class="btn btn-ghost" href="${esc(tpUrl)}" target="_blank" rel="noopener">Download trainer profile (PDF)</a></p>` : ""}
 </div></section>
 
 <section id="about"><div class="wrap">
@@ -231,7 +244,7 @@ const html = `<!DOCTYPE html>
   <div class="contact-actions">
     <a class="btn btn-gold" href="mailto:${esc(profile.email)}">Email</a>
     <a class="btn btn-ghost" href="${esc(profile.links.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="btn btn-ghost" href="${esc(profile.bookingUrl)}">Book a call</a>
+    <a class="btn btn-ghost" ${bookAttrs}>Book a call</a>
   </div>
   <div class="contact-meta">
     <span>✉️ ${esc(profile.email)}</span>
@@ -245,6 +258,163 @@ const html = `<!DOCTYPE html>
   <span class="footer-links">${socialLinks()}</span>
   <span>Built from JSON with a little help from Claude · last updated ${fmtDate(new Date().toISOString().slice(0, 10))}</span>
 </div></footer>
+</body>
+</html>
+`;
+
+// ---------- trainer-profile.html: print-ready A4 one-pager (US-13) ----------
+const t = profile.trainer;
+const shortUrl = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const proof = t.proofStats.map((v) => profile.stats.find((s) => s.value === v));
+const bookText = profile.bookingUrl ? shortUrl(profile.bookingUrl) : profile.email;
+const bookHref = profile.bookingUrl || bookingFallback;
+
+const trainerHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${esc(profile.name)} – Trainer profile</title>
+<meta name="description" content="${esc(profile.name)}: ${esc(t.positioning)}" />
+<link rel="canonical" href="${esc(profile.siteUrl)}/trainer-profile.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--ink:#0D1117;--gold:#9A7B3F;--text:#1B2230;--dim:#4F5B70;--line:#E2DCCD;--pale:#F7F3EA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#E9E6DF;color:var(--text);font:14px/1.5 'DM Sans',system-ui,sans-serif}
+  a{color:inherit}
+  .toolbar{max-width:210mm;margin:16px auto 0;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .toolbar a{color:var(--dim)}
+  .toolbar button{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+  .sheet{background:#fff;max-width:210mm;margin:12px auto 24px;padding:14mm 14mm 12mm;box-shadow:0 2px 16px rgba(0,0,0,.12)}
+  header{display:grid;grid-template-columns:1fr auto;gap:20px;border-bottom:2px solid var(--gold);padding-bottom:12px}
+  h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;line-height:1.05}
+  .role{color:var(--gold);font-weight:700;font-size:13px;margin-top:4px}
+  .positioning{margin-top:8px;font-size:13.5px;max-width:110mm}
+  .contact{list-style:none;font-size:12px;text-align:right;color:var(--dim);display:grid;gap:3px;align-content:start}
+  .contact a{text-decoration:none;color:var(--text)}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .proof div{background:var(--pale);border-radius:8px;padding:8px 12px}
+  .proof b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1;color:var(--gold)}
+  .proof span{font-size:11.5px;color:var(--dim)}
+  .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+  h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+  .cols > div > h2:first-child{margin-top:0}
+  .svc{margin-bottom:8px}.svc b{font-size:13px}.svc p{font-size:12px;color:var(--dim)}
+  ul.list{padding-left:16px;font-size:12.5px}ul.list li{margin-bottom:2px}
+  ul.list small{color:var(--dim)}
+  footer{margin-top:14px;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+  footer b{color:var(--text)}
+  @media (max-width:640px){.sheet{padding:20px 16px;margin:12px 0}header,.cols{grid-template-columns:1fr}.contact{text-align:left}.proof{grid-template-columns:1fr 1fr 1fr;gap:6px}.proof b{font-size:20px}h1{font-size:30px}}
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;max-width:none;width:210mm;height:297mm;overflow:hidden;padding:13mm 14mm 11mm}
+    a{text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="./">← ${esc(shortUrl(profile.siteUrl))}</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+<main class="sheet">
+  <header>
+    <div>
+      <h1>${esc(profile.name)}</h1>
+      <p class="role">${esc(profile.headline)} · ${esc(profile.subhead)}</p>
+      <p class="positioning">${esc(t.positioning)}</p>
+    </div>
+    <ul class="contact">
+      <li><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></li>
+      ${profile.links.linkedin ? `<li><a href="${esc(profile.links.linkedin)}">${esc(shortUrl(profile.links.linkedin))}</a></li>` : ""}
+      <li><a href="${esc(profile.siteUrl)}/">${esc(shortUrl(profile.siteUrl))}</a></li>
+      <li>${esc(profile.location)}</li>
+    </ul>
+  </header>
+
+  <div class="proof">${proof.map((s) => `<div><b>${esc(s.value)}</b><span>${esc(s.note || s.label)}</span></div>`).join("")}</div>
+
+  <div class="cols">
+    <div>
+      <h2>Services</h2>
+      ${profile.services.map((s) => `<div class="svc"><b>${esc(s.title)}</b><p>${esc(s.body)}</p></div>`).join("")}
+      <h2>Delivery formats</h2>
+      <ul class="list">${t.formats.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+    </div>
+    <div>
+      <h2>Topics I train</h2>
+      <ul class="list">${t.topics.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <h2>Certifications</h2>
+      <ul class="list">${profile.certifications.map((c) => `<li>${esc(c.name)} <small>${esc([c.issuer, c.year].filter(Boolean).join(", "))}</small></li>`).join("")}</ul>
+      <h2>Recent builds</h2>
+      <ul class="list">${projects.map((p) => `<li><b>${esc(p.title)}</b>${p.status === "in-progress" ? " <small>(in progress)</small>" : ""}: ${esc(p.summary)}</li>`).join("")}</ul>
+    </div>
+  </div>
+
+  <footer>
+    <span><b>Book a call:</b> <a href="${esc(bookHref)}">${esc(bookText)}</a></span>
+    <span>${esc(profile.availability)}</span>
+  </footer>
+</main>
+</body>
+</html>
+`;
+
+// ---------- resume-lines.html: unlisted page with copy buttons (US-09) ----------
+const withLines = projects.filter((p) => p.resumeLine);
+const resumeHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Resume lines – ${esc(profile.name)}</title>
+<style>
+  :root{--ink:#0D1117;--ink-2:#161D2B;--gold:#C8A96E;--gold-light:#E8CFA0;--text:#E8EDF5;--dim:#97A3BA;--border:rgba(255,255,255,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font:15px/1.6 system-ui,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:32px 16px}
+  a{color:var(--gold-light)}
+  h1{font-size:1.6rem;margin:8px 0 4px}
+  .lead{color:var(--dim);margin-bottom:24px}
+  .line{background:var(--ink-2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+  .line-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+  .line-top b{color:var(--gold-light)}
+  .line-top small{color:var(--dim)}
+  .line p{font-size:.92rem;overflow-wrap:anywhere}
+  button{font:inherit;font-weight:700;font-size:.85rem;background:var(--gold);color:var(--ink);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;flex-shrink:0}
+</style>
+</head>
+<body>
+<main>
+  <a href="./">← Back to site</a>
+  <h1>Resume lines</h1>
+  <p class="lead">One ATS-friendly line per project, newest first. Unlisted page.</p>
+  ${withLines.map((p) => `<div class="line">
+    <div class="line-top"><span><b>${esc(p.id.toUpperCase())}</b> <small>${p.status === "in-progress" ? "in progress" : "shipped " + fmtDate(p.shipped)}</small></span><button type="button" class="copy">Copy</button></div>
+    <p>${esc(p.resumeLine)}</p>
+  </div>`).join("\n  ")}
+</main>
+<script>
+  // Clipboard API needs https or localhost; the textarea fallback covers other cases.
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    return Promise.resolve();
+  }
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.closest('.line').querySelector('p').textContent;
+      copyText(text).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
+</script>
 </body>
 </html>
 `;
@@ -281,6 +451,9 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 `;
 
 writeFileSync(new URL("../index.html", import.meta.url), html);
+writeFileSync(new URL("../trainer-profile.html", import.meta.url), trainerHtml);
+writeFileSync(new URL("../resume-lines.html", import.meta.url), resumeHtml);
 writeFileSync(new URL("../feed.xml", import.meta.url), rss);
 writeFileSync(new URL("../sitemap.xml", import.meta.url), sitemap);
-console.log(`Built index.html (${updates.length} updates, ${projects.length} projects, ${(github.repos || []).length} repos), feed.xml, sitemap.xml`);
+console.log(`Built index.html (${updates.length} updates, ${projects.length} projects, ${(github.repos || []).length} repos), trainer-profile.html, resume-lines.html (${withLines.length} lines), feed.xml, sitemap.xml`);
+if (!tpReady) console.log(`Note: ${tpUrl || "trainerProfileUrl"} not found, so the "Download trainer profile (PDF)" link is hidden. Save the PDF, then rebuild.`);

@@ -7,6 +7,12 @@ const isUrl = (u) => /^https?:\/\//.test(u);
 
 const p = read("profile.json");
 for (const k of ["name", "headline", "intro", "email", "siteUrl"]) if (!p[k]) errors.push(`profile.json: missing ${k}`);
+// bookingUrl may be empty (the site then falls back to email), otherwise it must be an https link.
+if (p.bookingUrl && !/^https:\/\//.test(p.bookingUrl)) errors.push("profile.json: bookingUrl must be empty or start with https://");
+if (!p.trainer?.positioning || !p.trainer?.topics?.length || !p.trainer?.formats?.length) errors.push("profile.json: trainer needs positioning, topics and formats");
+for (const v of p.trainer?.proofStats || []) if (!p.stats.some((s) => s.value === v)) errors.push(`profile.json: trainer.proofStats value "${v}" is not in stats`);
+// Resume line format: <Project> | <stack> | <Mon YYYY> | <repo link> – <problem, what it does, one measurable detail>
+const RESUME_LINE = /^[^|]+ \| [^|]+ \| (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \| \S+ – .+$/;
 read("updates.json").forEach((u, i) => {
   if (!isDate(u.date)) errors.push(`updates.json[${i}]: bad date`);
   if (!isUrl(u.url)) errors.push(`updates.json[${i}]: bad url`);
@@ -21,6 +27,7 @@ read("projects.json").forEach((pr, i) => {
     if (!isDate(pr.shipped)) errors.push(`projects.json[${i}]: bad shipped date`);
     if (!pr.resumeLine) errors.push(`projects.json[${i}]: missing resumeLine`);
   }
+  if (pr.resumeLine && !RESUME_LINE.test(pr.resumeLine)) errors.push(`projects.json[${i}]: resumeLine must be "<Project> | <stack> | <Mon YYYY> | <repo link> – <detail>"`);
   if (!/^p\d+$/.test(pr.id || "")) errors.push(`projects.json[${i}]: id must look like p01`);
   if (!isUrl(pr.repo)) errors.push(`projects.json[${i}]: bad repo url`);
   for (const k of ["title", "problem", "summary"]) if (!pr[k]) errors.push(`projects.json[${i}]: missing ${k}`);

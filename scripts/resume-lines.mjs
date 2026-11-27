@@ -4,5 +4,5 @@ const projects = JSON.parse(readFileSync(new URL("../data/projects.json", import
 // In-progress projects have no resume line yet and are skipped.
 projects
   .filter((p) => p.resumeLine)
-  .sort((a, b) => b.shipped.localeCompare(a.shipped))
+  .sort((a, b) => (b.shipped || b.started).localeCompare(a.shipped || a.started))
   .forEach((p) => console.log("- " + p.resumeLine));
