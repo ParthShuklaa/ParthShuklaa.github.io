@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-28T02:40:42.650Z",
+  "generatedAt": "2026-11-29T01:14:53.432Z",
   "repos": [
     {
       "name": "trainer-skills-for-claude",
       "url": "https://github.com/ParthShuklaa/trainer-skills-for-claude",
       "description": "Open-source Claude Agent Skills for L&D teams and technical trainers",
-      "pushedAt": "2026-11-26T13:07:26Z",
+      "pushedAt": "2026-11-28T17:01:15Z",
       "stars": 0,
       "topics": [
         "claude",
