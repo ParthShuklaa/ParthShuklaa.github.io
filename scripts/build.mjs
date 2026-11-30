@@ -35,7 +35,7 @@ const updateCard = (u) => {
 };
 
 const projectCard = (p, i) => `<article class="project">
-      <div class="project-top"><span class="project-no">P${String(projects.length - i).padStart(2, "0")}</span><time datetime="${esc(p.shipped)}">Shipped ${fmtDate(p.shipped)}</time></div>
+      <div class="project-top"><span class="project-no">P${String(projects.length - i).padStart(2, "0")}</span>${p.status ? `<span>${esc(p.status)}</span>` : `<time datetime="${esc(p.shipped)}">Shipped ${fmtDate(p.shipped)}</time>`}</div>
       <h3>${esc(p.title)}</h3>
       <p class="problem">${esc(p.problem)}</p>
       <p>${esc(p.summary)}</p>
@@ -46,12 +46,14 @@ const projectCard = (p, i) => `<article class="project">
       </div>
     </article>`;
 
+const projectRepos = new Set(projects.map((p) => p.repo.replace(/\/$/, "").toLowerCase()));
 const ghRepos = (github.repos || [])
+  .filter((r) => !projectRepos.has(r.url.replace(/\/$/, "").toLowerCase()))
   .map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a><span>${esc(r.description || "")}</span><time datetime="${esc(r.pushedAt)}">updated ${fmtDate(r.pushedAt.slice(0, 10))}</time></li>`)
   .join("");
 
-const latest = updates.slice(0, 6).map(updateCard).join("");
-const older = updates.slice(6).map(updateCard).join("");
+const latest = updates.slice(0, 10).map(updateCard).join("");
+const older = updates.slice(10).map(updateCard).join("");
 
 const socials = Object.entries(profile.links)
   .filter(([, url]) => url)
@@ -118,7 +120,7 @@ const html = `<!DOCTYPE html>
   .update h3 a{color:var(--text);text-decoration:none}
   .update h3 a:hover{color:var(--gold-light)}
   .update p,.project p,.service p{color:var(--dim);font-size:.95rem}
-  .update-meta,.project-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--dim)}
+  .update-meta,.project-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.8rem;color:var(--dim)}.project-top span{text-align:right;line-height:1.35}
   .pill{padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
   .p-linkedin{background:#0A66C2;color:#fff}.p-github{background:#2b3137;color:#fff;border:1px solid #444}.p-x{background:#000;color:#fff;border:1px solid #444}
   .p-instagram{background:#C13584;color:#fff}.p-cert{background:var(--gold);color:var(--ink)}.p-blog,.p-talk{background:var(--ink-3);color:var(--text)}
@@ -151,8 +153,8 @@ const html = `<!DOCTYPE html>
   .contact-list{display:grid;gap:10px;align-content:start}
   .contact-list a{color:var(--text);text-decoration:none;background:var(--ink-2);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
   footer{border-top:1px solid var(--border);padding:28px 0;color:var(--dim);font-size:.85rem}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  @media (max-width:760px){.grid-2{grid-template-columns:1fr}nav .btn{display:none}.logo{display:none}nav .wrap{justify-content:flex-start}.nav-links{gap:14px;overflow-x:auto;white-space:nowrap}.nav-links a{font-size:.72rem;letter-spacing:.03em}.stats{grid-template-columns:repeat(2,1fr)}.tl,.contact{grid-template-columns:1fr}.gh-list li{grid-template-columns:1fr}header.hero{padding-top:40px}}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+  @media (max-width:760px){.grid-2{grid-template-columns:1fr}nav .btn{display:none}.logo{display:none}nav .wrap{justify-content:flex-start}.nav-links{gap:12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{font-size:.7rem;letter-spacing:.02em}.stats{grid-template-columns:repeat(2,1fr)}.tl,.contact{grid-template-columns:1fr}.gh-list li{grid-template-columns:1fr}header.hero{padding-top:40px}}
 </style>
 </head>
 <body>
@@ -179,7 +181,7 @@ const html = `<!DOCTYPE html>
 </div></header>
 
 <section id="updates"><div class="wrap">
-  <p class="eyebrow">Latest</p>
+  <p class="eyebrow">Updates</p>
   <h2>Updates from everywhere</h2>
   <p class="lead">Posts, projects, certifications and sessions from LinkedIn, GitHub and beyond, in one place. <a href="feed.xml">Subscribe via RSS</a>.</p>
   <div class="grid">${latest}</div>
@@ -187,7 +189,7 @@ const html = `<!DOCTYPE html>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <p class="eyebrow">Built in public</p>
+  <p class="eyebrow">Projects · built in public</p>
   <h2>One AI project a week</h2>
   <p class="lead">Each project is a real business use case built with Claude, Copilot or Azure AI, open source on GitHub.</p>
   <div class="grid">${projects.map(projectCard).join("")}</div>
@@ -195,20 +197,20 @@ const html = `<!DOCTYPE html>
 </div></section>
 
 <section id="services"><div class="wrap">
-  <p class="eyebrow">Work with me</p>
+  <p class="eyebrow">Services</p>
   <h2>How I help teams adopt AI</h2>
   <p class="lead">${esc(profile.availability)}.</p>
   <div class="grid grid-2">${profile.services.map((s) => `<article class="service"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p><div class="tags">${s.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div></article>`).join("")}</div>
 </div></section>
 
 <section id="about"><div class="wrap">
-  <p class="eyebrow">Experience</p>
+  <p class="eyebrow">About</p>
   <h2>13+ years where technology meets people</h2>
   <div class="timeline">${profile.experience.map((e) => `<div class="tl"><div class="period">${esc(e.period)}</div><div><h3>${esc(e.role)}</h3><p class="org">${esc(e.org)}</p><ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join("")}</div>
 </div></section>
 
 <section id="certifications"><div class="wrap">
-  <p class="eyebrow">Credentials</p>
+  <p class="eyebrow">About · Certifications</p>
   <h2>Certifications</h2>
   <div class="grid">${profile.certifications.map((c) => `<div class="cert"><span class="issuer">${esc(c.issuer)}${c.year ? ` · ${esc(c.year)}` : ""}</span><b>${esc(c.name)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ""}${c.verifyUrl ? `<a href="${esc(c.verifyUrl)}" target="_blank" rel="noopener">Verify ↗</a>` : ""}</div>`).join("")}</div>
   <div class="skills" style="margin-top:32px">${Object.entries(profile.skills).map(([k, v]) => `<div><h3>${esc(k)}</h3><div class="tags">${v.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>`).join("")}</div>
@@ -218,16 +220,14 @@ const html = `<!DOCTYPE html>
   <p class="eyebrow">Contact</p>
   <h2>Let's talk about your AI rollout</h2>
   <div class="contact">
-    <form id="contact-form">
-      <label>Your name<input name="name" required /></label>
-      <label>Company / organisation<input name="company" /></label>
-      <label>I'm interested in<select name="topic">
-        <option>AI adoption consulting</option><option>Copilot / Claude workshop</option><option>AI skilling programme</option>
-        <option>Certification cohort</option><option>Full-time role</option><option>Something else</option></select></label>
-      <label>Message<textarea name="message" required></textarea></label>
-      <button class="btn btn-gold" type="submit">Send via email</button>
-      <small style="color:var(--dim)">Opens your email app with the message ready to send.</small>
-    </form>
+    <div class="contact-actions">
+      <p class="lead">Training partner, L&amp;D team or hiring manager? Pick whichever is easiest.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="mailto:${esc(profile.email)}?subject=${encodeURIComponent("Enquiry from your website")}">✉️ Email</a>
+        <a class="btn btn-ghost" href="${esc(profile.links.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="${esc(profile.bookingUrl)}"${/^https?:/.test(profile.bookingUrl) ? ' target="_blank" rel="noopener"' : ""}>Book a call</a>
+      </div>
+    </div>
     <div class="contact-list">
       <a href="mailto:${esc(profile.email)}">✉️ ${esc(profile.email)}</a>
       ${socials}
@@ -238,18 +238,10 @@ const html = `<!DOCTYPE html>
 
 <footer><div class="wrap">
   <span>© ${new Date().getFullYear()} ${esc(profile.name)} · ${esc(profile.headline)}</span>
+  <span class="footer-links">${socials}</span>
   <span>Built from JSON with a little help from Claude · last updated ${fmtDate(new Date().toISOString().slice(0, 10))}</span>
 </div></footer>
 
-<script>
-  document.getElementById('contact-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = new FormData(e.target);
-    var subject = 'Website enquiry: ' + f.get('topic') + (f.get('company') ? ' (' + f.get('company') + ')' : '');
-    var body = f.get('message') + '\\n\\n' + f.get('name') + (f.get('company') ? '\\n' + f.get('company') : '');
-    window.location.href = 'mailto:${esc(profile.email)}?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  });
-</script>
 </body>
 </html>
 `;

@@ -14,35 +14,63 @@
   "links": {
     "linkedin": "https://www.linkedin.com/in/parth-shukla-09205239/",
     "github": "https://github.com/ParthShuklaa",
-    "x": "",
-    "instagram": ""
+    "x": "https://x.com/parthshukl",
+    "instagram": "https://instagram.com/psshukla"
   },
   "stats": [
-    { "value": "10,000+", "label": "Professionals trained" },
-    { "value": "100+", "label": "Enterprise cohorts in 3 years" },
-    { "value": "13+", "label": "Years in tech training & consulting" },
-    { "value": "4.5+/5", "label": "Learner feedback" }
+    {
+      "value": "10,000+",
+      "label": "Professionals trained"
+    },
+    {
+      "value": "100+",
+      "label": "Enterprise cohorts in 3 years"
+    },
+    {
+      "value": "13+",
+      "label": "Years in tech training & consulting"
+    },
+    {
+      "value": "4.5+/5",
+      "label": "Avg. cohort CSAT"
+    }
   ],
   "services": [
     {
       "title": "AI Adoption Consulting",
       "body": "Discovery, use-case prioritisation, business value and ROI, responsible AI guardrails and a 90-day rollout plan for Copilot, Claude or AI agents.",
-      "tags": ["AI strategy", "Change management", "Governance"]
+      "tags": [
+        "AI strategy",
+        "Change management",
+        "Governance"
+      ]
     },
     {
       "title": "Copilot & Claude Workshops",
       "body": "Hands-on, role-based sessions for leaders, managers, admins and engineers: Microsoft 365 Copilot, Copilot Studio agents, GitHub Copilot, Claude and Claude Code.",
-      "tags": ["M365 Copilot", "Copilot Studio", "Claude"]
+      "tags": [
+        "M365 Copilot",
+        "Copilot Studio",
+        "Claude"
+      ]
     },
     {
       "title": "AI Skilling Programmes",
       "body": "Multi-week enterprise programmes with learning journeys, labs, capstones and pre/mid/final assessments that prove progress. GenAI, RAG, agents, data engineering.",
-      "tags": ["Learning design", "GenAI & RAG", "Assessments"]
+      "tags": [
+        "Learning design",
+        "GenAI & RAG",
+        "Assessments"
+      ]
     },
     {
       "title": "Certification Cohorts",
       "body": "Exam-focused cohorts for Microsoft, AWS and Anthropic AI credentials, built around real business scenarios rather than memorisation.",
-      "tags": ["Microsoft", "AWS", "Anthropic"]
+      "tags": [
+        "Microsoft",
+        "AWS",
+        "Anthropic"
+      ]
     }
   ],
   "experience": [
@@ -95,17 +123,78 @@
     }
   ],
   "certifications": [
-    { "name": "Microsoft Certified: AI Transformation Leader (AB-731)", "issuer": "Microsoft", "year": "2026", "note": "Score 887/1000", "verifyUrl": "https://learn.microsoft.com/en-in/users/parthshukla-6316/transcript/7oj6milwnn2jew8" },
-    { "name": "Microsoft Certified: Azure AI Apps and Agents Developer Associate", "issuer": "Microsoft", "year": "2026", "note": "", "verifyUrl": "https://learn.microsoft.com/en-in/users/parthshukla-6316/transcript/7oj6milwnn2jew8" },
-    { "name": "AWS Certified AI Practitioner", "issuer": "AWS", "year": "2026", "note": "Score 890/1000", "verifyUrl": "" },
-    { "name": "AI Fluency, Claude Code in Action, AI Fluency for Educators", "issuer": "Anthropic", "year": "2026", "note": "", "verifyUrl": "" },
-    { "name": "Azure AI Fundamentals, Azure Fundamentals, Office Specialist Associate", "issuer": "Microsoft", "year": "2021", "note": "16 Microsoft exams passed", "verifyUrl": "" },
-    { "name": "Executive MBA: Leadership, Strategy & Business Decision-Making", "issuer": "In progress", "year": "", "note": "", "verifyUrl": "" }
+    {
+      "name": "Microsoft Certified: AI Transformation Leader (AB-731)",
+      "issuer": "Microsoft",
+      "year": "2026",
+      "note": "Score 887/1000",
+      "verifyUrl": "https://learn.microsoft.com/en-in/users/parthshukla-6316/transcript/7oj6milwnn2jew8"
+    },
+    {
+      "name": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+      "issuer": "Microsoft",
+      "year": "2026",
+      "note": "",
+      "verifyUrl": "https://learn.microsoft.com/en-in/users/parthshukla-6316/transcript/7oj6milwnn2jew8"
+    },
+    {
+      "name": "AWS Certified AI Practitioner",
+      "issuer": "AWS",
+      "year": "2026",
+      "note": "Score 890/1000",
+      "verifyUrl": ""
+    },
+    {
+      "name": "AI Fluency, Claude Code in Action, AI Fluency for Educators",
+      "issuer": "Anthropic",
+      "year": "2026",
+      "note": "",
+      "verifyUrl": ""
+    },
+    {
+      "name": "Azure AI Fundamentals, Azure Fundamentals, Office Specialist Associate",
+      "issuer": "Microsoft",
+      "year": "2021",
+      "note": "16 Microsoft exams passed",
+      "verifyUrl": ""
+    },
+    {
+      "name": "Executive MBA: Leadership, Strategy & Business Decision-Making",
+      "issuer": "In progress",
+      "year": "",
+      "note": "",
+      "verifyUrl": ""
+    }
   ],
   "skills": {
-    "AI adoption": ["AI strategy", "Change management", "Responsible AI", "AI governance", "Business value & ROI"],
-    "AI tools": ["Microsoft 365 Copilot", "Copilot Studio", "GitHub Copilot", "Claude & Claude Code", "Azure OpenAI", "MCP"],
-    "Engineering": ["RAG & vector search", "AI agents", "LLM evaluation", ".NET full stack", "React / Angular"],
-    "Cloud & data": ["Microsoft Azure", "AWS", "Databricks", "Power BI", "Python"]
+    "AI adoption": [
+      "AI strategy",
+      "Change management",
+      "Responsible AI",
+      "AI governance",
+      "Business value & ROI"
+    ],
+    "AI tools": [
+      "Microsoft 365 Copilot",
+      "Copilot Studio",
+      "GitHub Copilot",
+      "Claude & Claude Code",
+      "Azure OpenAI",
+      "MCP"
+    ],
+    "Engineering": [
+      "RAG & vector search",
+      "AI agents",
+      "LLM evaluation",
+      ".NET full stack",
+      "React / Angular"
+    ],
+    "Cloud & data": [
+      "Microsoft Azure",
+      "AWS",
+      "Databricks",
+      "Power BI",
+      "Python"
+    ]
   }
 }

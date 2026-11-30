@@ -5,9 +5,29 @@
     "shipped": "2026-11-25",
     "problem": "Teams buy AI licences, but adoption stalls without a plan.",
     "summary": "Answer 15 questions across strategy, data, governance, skills and change. Get a readiness score and a 90-day Copilot / Claude rollout roadmap written by Claude.",
-    "stack": ["Claude API", "Next.js", "TypeScript"],
+    "stack": [
+      "Claude API",
+      "Next.js",
+      "TypeScript"
+    ],
     "repo": "https://github.com/ParthShuklaa/ai-adoption-readiness-check",
     "demo": "",
     "resumeLine": "AI Adoption Readiness Check | Claude API, Next.js, TypeScript | Nov 2026 | github.com/ParthShuklaa/ai-adoption-readiness-check – Built and open-sourced an assessment that scores organisations across 5 AI-readiness dimensions and uses Claude structured outputs to generate a 90-day Microsoft 365 Copilot / Claude rollout roadmap; includes rule-based fallback and unit tests"
+  },
+  {
+    "id": "p02",
+    "title": "Trainer Skills for Claude",
+    "shipped": "2026-11-26",
+    "status": "In progress · started 26 Nov 2026 · ship target 11 Dec 2026",
+    "problem": "AI-made training labs often fail in the room: blanks, placeholders and code that doesn't run.",
+    "summary": "Open-source Claude Agent Skills that build runnable training assets. First skill: lab-notebook-builder, which writes a complete Jupyter lab with check cells and no blanks. Assessments and cohort reports are next.",
+    "stack": [
+      "Claude Code",
+      "Agent Skills",
+      "Jupyter"
+    ],
+    "repo": "https://github.com/ParthShuklaa/trainer-skills-for-claude",
+    "demo": "",
+    "resumeLine": "Trainer Skills for Claude | Claude Code, Agent Skills, Jupyter | Nov 2026 | github.com/ParthShuklaa/trainer-skills-for-claude – Open-source Claude Agent Skills for L&D teams; the first skill (lab-notebook-builder) generates complete, runnable Jupyter lab notebooks with assert-based check cells and no placeholders"
   }
 ]

@@ -1,6 +1,12 @@
 {
   "user": "ParthShuklaa",
-  "include": ["ai-adoption-readiness-check"],
-  "includeTopics": ["claude", "portfolio"],
+  "include": [
+    "ai-adoption-readiness-check",
+    "trainer-skills-for-claude"
+  ],
+  "includeTopics": [
+    "claude",
+    "portfolio"
+  ],
   "max": 6
 }
