@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build && mkdir -p public && cp index.html feed.xml sitemap.xml public/",
+  "outputDirectory": "public"
+}
