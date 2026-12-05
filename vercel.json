@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build && mkdir -p public && cp index.html trainer-profile.html trainer-profile.pdf resume-lines.html how-this-site-works.html feed.xml sitemap.xml robots.txt og-image.png public/",
+  "outputDirectory": "public"
+}
