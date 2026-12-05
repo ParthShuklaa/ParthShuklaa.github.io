@@ -121,6 +121,21 @@ const analytics = profile.goatcounterCode
 </script>`
   : "";
 
+// Learn hub (Sprint 5, US-20): Skill Switch cards. Hidden until learn.live is true,
+// so the site never links to a /skill-switch/ page that is not published yet.
+const learn = profile.learn && profile.learn.live ? profile.learn : null;
+const learnLink = (anchor) => `${learn.url}#${anchor}`;
+const learnSection = learn
+  ? `<section id="learn"><div class="wrap">
+  <p class="eyebrow">${esc(learn.eyebrow)}</p>
+  <h2>${esc(learn.title)}</h2>
+  <p class="lead">${esc(learn.lead)}</p>
+  <div class="grid">${learn.skills.map((s) => `<article class="service"><h3><a href="${esc(learnLink(s.anchor))}" target="_blank" rel="noopener">${esc(s.title)} ↗</a></h3><p>${esc(s.body)}</p></article>`).join("")}</div>
+  <p class="services-more"><a class="btn btn-gold" href="${esc(learnLink(learn.navigator.anchor))}" target="_blank" rel="noopener">${esc(learn.navigator.label)} ↗</a></p>
+</div></section>
+`
+  : "";
+
 const title = `${profile.name} | ${profile.headline}`;
 const description = `${profile.name}: ${profile.headline}. ${profile.subhead}. ${profile.stats[0].value} ${profile.stats[0].label.toLowerCase()}.`;
 
@@ -213,7 +228,7 @@ ${analytics}
 <nav><div class="wrap">
   <a class="logo" href="#top">${esc(profile.name)}</a>
   <ul class="nav-links">
-    <li><a href="#updates">Updates</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li>
+    <li><a href="#updates">Updates</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li>${learn ? `<li><a href="#learn">Learn</a></li>` : ""}
     <li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
   </ul>
   <a class="btn btn-gold" ${bookAttrs}>Book a call</a>
@@ -256,7 +271,7 @@ ${analytics}
   ${tpReady ? `<p class="services-more"><a class="btn btn-ghost" href="${esc(tpUrl)}" target="_blank" rel="noopener">Download trainer profile (PDF)</a></p>` : ""}
 </div></section>
 
-<section id="about"><div class="wrap">
+${learnSection}<section id="about"><div class="wrap">
   <p class="eyebrow">13+ years where technology meets people</p>
   <h2>About</h2>
   <div class="timeline">${profile.experience.map((e) => `<div class="tl"><div class="period">${esc(e.period)}</div><div><h3>${esc(e.role)}</h3><p class="org">${esc(e.org)}</p><ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join("")}</div>
@@ -596,7 +611,7 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemapPaths = ["/", "/how-this-site-works.html", "/trainer-profile.html"];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapPaths.map((p) => `  <url><loc>${esc(profile.siteUrl)}${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${sitemapPaths.map((p) => `  <url><loc>${esc(profile.siteUrl)}${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}${learn ? `\n  <url><loc>${esc(learn.url)}</loc><lastmod>${today}</lastmod></url>` : ""}
 </urlset>
 `;
 

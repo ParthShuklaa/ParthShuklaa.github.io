@@ -14,6 +14,16 @@ for (const v of p.trainer?.proofStats || []) if (!p.stats.some((s) => s.value ==
 // GoatCounter code is the subdomain part of <code>.goatcounter.com; empty turns analytics off.
 if (p.goatcounterCode && !/^[a-z0-9-]+$/.test(p.goatcounterCode)) errors.push("profile.json: goatcounterCode must be the code only (lowercase letters, digits, hyphens), not a URL");
 if (!p.ogImageAlt) errors.push("profile.json: missing ogImageAlt");
+// Learn hub (US-20): five skill cards plus the navigator, all deep links into Skill Switch.
+if (p.learn) {
+  if (!/^https:\/\//.test(p.learn.url || "")) errors.push("profile.json: learn.url must start with https://");
+  if (!p.learn.navigator?.anchor || !p.learn.navigator?.label) errors.push("profile.json: learn.navigator needs label and anchor");
+  (p.learn.skills || []).forEach((s, i) => {
+    if (!/^[a-z0-9-]+$/.test(s.anchor || "")) errors.push(`profile.json: learn.skills[${i}].anchor must be lowercase-with-hyphens`);
+    if (!s.title || !s.body) errors.push(`profile.json: learn.skills[${i}] needs title and body`);
+  });
+  if (!p.learn.skills?.length) errors.push("profile.json: learn.skills needs at least one skill");
+}
 const cs = read("case-study.json");
 for (const k of ["title", "description", "problem", "goal", "promptsUrl"]) if (!cs[k]) errors.push(`case-study.json: missing ${k}`);
 if (!cs.copyThis?.length) errors.push("case-study.json: copyThis needs at least one item");

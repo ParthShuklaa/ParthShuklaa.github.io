@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of 27 Nov 2026. `[x]` done, `[~]` built but waiting on an input, `[-]` deferred.
+Status as of 5 Dec 2026. `[x]` done, `[~]` built but waiting on an input, `[-]` deferred.
 
 ## Sprint 1 (27 Nov)
 
@@ -23,7 +23,7 @@ Status as of 27 Nov 2026. `[x]` done, `[~]` built but waiting on an input, `[-]`
 - [x] **US-09 Resume lines**: `resumeLine` on every project in the agreed format (checked by `check.mjs`); unlisted `resume-lines.html` with copy buttons.
 - [~] **US-11 Readiness check link**: hero button links to the GitHub repo. Waiting on the live URL of P01.
 - [~] **US-12 Booking link**: every "Book a call" uses `bookingUrl` in a new tab, with email as the fallback. Waiting on the Google Calendar appointment link.
-- [~] **US-13 Trainer profile PDF**: `trainer-profile.html` prints to one A4 page. Waiting on `trainer-profile.pdf` being saved; the Services link appears once it exists.
+- [x] **US-13 Trainer profile PDF**: `trainer-profile.html` prints to one A4 page; `trainer-profile.pdf` saved (5 Dec) and linked from Services.
 
 ## Sprint 4 (3–4 Dec)
 
@@ -31,3 +31,11 @@ Status as of 27 Nov 2026. `[x]` done, `[~]` built but waiting on an input, `[-]`
 - [x] **US-17 Open Graph + sitemap**: title, description, canonical, Open Graph and Twitter tags on every page; `og-image.png` (1200x630) exported by `npm run og-image`; `sitemap.xml` and `robots.txt`. Test with LinkedIn Post Inspector after deploy.
 - [~] **US-18 /how-this-site-works page**: problem, goal, architecture diagram, prompts (`docs/SPRINT-PROMPTS.md`) and what a team can copy. Waiting on the before/after numbers; the "Time saved" section is hidden until they are in `data/case-study.json`.
 - [-] **US-14 Embeds**: deferred.
+
+## Sprint 5 (7–8 Dec): Learn hub (Skill Switch)
+
+- [ ] **US-19 Publish**: Skill Switch live at `/skill-switch/` (own repo `ParthShuklaa/skill-switch`, Pages main/root). Waiting on the repo push.
+- [~] **US-20 Learn section**: Learn nav item and 5 skill cards deep-linking to `#ai-literacy`, `#agentic-ai`, `#data-analytics`, `#cybersecurity`, `#creative-resilience`, plus "Find my starting line" (`#navigator`). Data in `profile.learn`; hidden until `learn.live` is `true`. Set it after US-19.
+- [ ] **US-21 Updates feed**: launch entry via `npm run add-update` once US-19 is live.
+- [~] **US-22 Brand + sharing**: `/skill-switch/` added to `sitemap.xml` when `learn.live` is `true`. Matching colours, back-link and OG image belong in the Skill Switch repo.
+- [-] **US-23 Hindi toggle**, **US-24 live AI tutor**: later.
