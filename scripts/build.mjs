@@ -88,6 +88,10 @@ const seoHead = ({ title, description, path, noindex = false }) => {
   const img = `${profile.siteUrl}/og-image.png`;
   return `<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#0D1117" />
 <link rel="canonical" href="${esc(url)}" />
 ${noindex ? `<meta name="robots" content="noindex, nofollow" />\n` : ""}<meta property="og:type" content="website" />
 <meta property="og:site_name" content="${esc(profile.name)}" />

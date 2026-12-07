@@ -8,6 +8,7 @@
     "sync": "node scripts/sync-github.mjs",
     "add-update": "node scripts/add-update.mjs",
     "resume-lines": "node scripts/resume-lines.mjs",
-    "og-image": "node scripts/og-image.mjs"
+    "og-image": "node scripts/og-image.mjs",
+    "favicon": "node scripts/favicon.mjs"
   }
 }
