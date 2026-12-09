@@ -1,6 +1,22 @@
 {
-  "generatedAt": "2026-12-09T04:45:48.563Z",
+  "generatedAt": "2026-12-09T14:22:58.862Z",
   "repos": [
+    {
+      "name": "ai-portfolio-projects",
+      "url": "https://github.com/ParthShuklaa/ai-portfolio-projects",
+      "description": "3 AI projects that get interviews: hybrid RAG with verified citations, supervised multi-agent orchestration, LLM gateway with fallback routing. 8 tested labs + 8-week plan.",
+      "pushedAt": "2026-12-06T19:27:58Z",
+      "stars": 0,
+      "topics": []
+    },
+    {
+      "name": "python-projects-tutorial",
+      "url": "https://github.com/ParthShuklaa/python-projects-tutorial",
+      "description": "Learn Python by building: 8 runnable projects (calculator to FastAPI, LLM chatbot, NLP, ML, Notion API) with step-by-step guides",
+      "pushedAt": "2026-12-06T19:27:55Z",
+      "stars": 0,
+      "topics": []
+    },
     {
       "name": "trainer-skills-for-claude",
       "url": "https://github.com/ParthShuklaa/trainer-skills-for-claude",
