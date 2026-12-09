@@ -23,6 +23,11 @@ if (p.learn) {
     if (!s.title || !s.body) errors.push(`profile.json: learn.skills[${i}] needs title and body`);
   });
   if (!p.learn.skills?.length) errors.push("profile.json: learn.skills needs at least one skill");
+  // Tutorial repo cards (US-25, US-26).
+  (p.learn.tutorials || []).forEach((t, i) => {
+    if (!t.title || !t.body) errors.push(`profile.json: learn.tutorials[${i}] needs title and body`);
+    if (!/^https:\/\//.test(t.url || "")) errors.push(`profile.json: learn.tutorials[${i}].url must start with https://`);
+  });
 }
 const cs = read("case-study.json");
 for (const k of ["title", "description", "problem", "goal", "promptsUrl"]) if (!cs[k]) errors.push(`case-study.json: missing ${k}`);

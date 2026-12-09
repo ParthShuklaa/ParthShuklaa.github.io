@@ -1,5 +1,38 @@
 [
   {
+    "id": "p03",
+    "title": "Learn Python by Building",
+    "shipped": "2026-12-07",
+    "problem": "Beginners watch Python tutorials but never build anything they can show.",
+    "summary": "8 runnable Python projects, from a calculator to FastAPI + SQL, an LLM chatbot, NLP, ML and the Notion API, each with a step-by-step guide and 3 challenges.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Streamlit",
+      "spaCy",
+      "pandas"
+    ],
+    "repo": "https://github.com/ParthShuklaa/python-projects-tutorial",
+    "demo": "",
+    "resumeLine": "Learn Python by Building | Python, FastAPI, Streamlit, spaCy, pandas | Dec 2026 | github.com/ParthShuklaa/python-projects-tutorial – Beginners watch tutorials but never build; published 8 runnable Python projects (CLI, REST API with SQL and tests, LLM chatbot, NLP resume parser, ML regression, Notion API) with step-by-step build guides, an 8-week order and 3 extension challenges each"
+  },
+  {
+    "id": "p04",
+    "title": "AI Portfolio Projects",
+    "shipped": "2026-12-07",
+    "problem": "AI portfolio projects rarely show the hard parts companies hire for: retrieval quality, agent control, cost and reliability.",
+    "summary": "3 AI engineering projects (hybrid RAG with verified citations, supervised multi-agent orchestration, LLM gateway with fallback routing), 8 tested labs and an 8-week plan. Runs offline with no API key.",
+    "stack": [
+      "Python",
+      "RAG",
+      "AI agents",
+      "Docker"
+    ],
+    "repo": "https://github.com/ParthShuklaa/ai-portfolio-projects",
+    "demo": "",
+    "resumeLine": "AI Portfolio Projects | Python, RAG, AI agents, Docker | Dec 2026 | github.com/ParthShuklaa/ai-portfolio-projects – AI portfolio projects rarely show what companies hire for; built 3 open-source AI engineering projects (hybrid RAG with verified citations, supervised multi-agent orchestration with human approval, LLM gateway with failover, budgets and Prometheus metrics) with 8 tested labs, 17 tests and measured results (retrieval hit@5 0.87, routing 13/14), all runnable offline with no API key"
+  },
+  {
     "id": "p02",
     "title": "Trainer Skills for Claude",
     "status": "in-progress",
@@ -8,7 +41,11 @@
     "shipped": "",
     "problem": "AI-made training labs often fail in the room (blanks, code that doesn't run).",
     "summary": "Open-source Claude Agent Skills that build runnable lab notebooks, assessments and cohort reports.",
-    "stack": ["Claude Code", "Agent Skills", "Jupyter"],
+    "stack": [
+      "Claude Code",
+      "Agent Skills",
+      "Jupyter"
+    ],
     "repo": "https://github.com/ParthShuklaa/trainer-skills-for-claude",
     "demo": "",
     "resumeLine": "Trainer Skills for Claude | Claude Code, Agent Skills, Jupyter | Nov 2026 | github.com/ParthShuklaa/trainer-skills-for-claude – AI-made training labs often fail in the room (blanks, code that doesn't run); building open-source Claude Agent Skills that generate runnable lab notebooks, assessments and cohort reports; the first skill's 45-minute pandas lab runs top to bottom in a fresh environment with 20 assert checks"
@@ -19,7 +56,11 @@
     "shipped": "2026-11-25",
     "problem": "Teams buy AI licences, but adoption stalls without a plan.",
     "summary": "Answer 15 questions across strategy, data, governance, skills and change. Get a readiness score and a 90-day Copilot / Claude rollout roadmap written by Claude.",
-    "stack": ["Claude API", "Next.js", "TypeScript"],
+    "stack": [
+      "Claude API",
+      "Next.js",
+      "TypeScript"
+    ],
     "repo": "https://github.com/ParthShuklaa/ai-adoption-readiness-check",
     "demo": "",
     "resumeLine": "AI Adoption Readiness Check | Claude API, Next.js, TypeScript | Nov 2026 | github.com/ParthShuklaa/ai-adoption-readiness-check – Teams buy AI licences but adoption stalls without a plan; built an open-source 15-question assessment that scores organisations across 5 AI-readiness dimensions and uses Claude structured outputs to write a 90-day Microsoft 365 Copilot / Claude rollout roadmap, with a rule-based fallback and unit tests"

@@ -27,6 +27,11 @@
       { "anchor": "data-analytics", "title": "Data analytics", "body": "Clean, explore and explain data with spreadsheets, Python and AI helpers." },
       { "anchor": "cybersecurity", "title": "Cybersecurity", "body": "Everyday security habits, common attacks and how AI changes both sides." },
       { "anchor": "creative-resilience", "title": "Creative thinking & resilience", "body": "Generate better ideas, learn from setbacks and keep going when work changes." }
+    ],
+    "tutorialsTitle": "Build-along tutorials",
+    "tutorials": [
+      { "title": "Learn Python by Building", "url": "https://github.com/ParthShuklaa/python-projects-tutorial", "body": "8 runnable beginner projects, from a calculator to FastAPI, an LLM chatbot, NLP, ML and the Notion API, each with a step-by-step guide.", "credit": "Project ideas: @careerwidnadeem" },
+      { "title": "AI Portfolio Projects", "url": "https://github.com/ParthShuklaa/ai-portfolio-projects", "body": "3 AI portfolio projects: hybrid RAG with verified citations, supervised multi-agent orchestration and an LLM gateway with fallback routing. 8 tested labs and an 8-week plan." }
     ]
   },
   "trainer": {

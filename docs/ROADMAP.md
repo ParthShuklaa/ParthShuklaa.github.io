@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of 5 Dec 2026. `[x]` done, `[~]` built but waiting on an input, `[-]` deferred.
+Status as of 9 Dec 2026. `[x]` done, `[~]` built but waiting on an input, `[-]` deferred.
 
 ## Sprint 1 (27 Nov)
 
@@ -38,4 +38,6 @@ Status as of 5 Dec 2026. `[x]` done, `[~]` built but waiting on an input, `[-]` 
 - [~] **US-20 Learn section**: Learn nav item and 5 skill cards deep-linking to `#ai-literacy`, `#agentic-ai`, `#data-analytics`, `#cybersecurity`, `#creative-resilience`, plus "Find my starting line" (`#navigator`). Data in `profile.learn`; hidden until `learn.live` is `true`. Set it after US-19.
 - [ ] **US-21 Updates feed**: launch entry via `npm run add-update` once US-19 is live.
 - [~] **US-22 Brand + sharing**: `/skill-switch/` added to `sitemap.xml` when `learn.live` is `true`. Matching colours, back-link and OG image belong in the Skill Switch repo.
+- [x] **US-25 Learn Python by Building**: card in the Learn section, feed + RSS entry, in the nightly GitHub sync include list.
+- [x] **US-26 AI Portfolio Projects**: card in the Learn section, feed + RSS entry, in the nightly GitHub sync include list. The Learn section and nav item now show with these two cards; the Skill Switch cards join when `learn.live` is `true`.
 - [-] **US-23 Hindi toggle**, **US-24 live AI tutor**: later.

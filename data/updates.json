@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-07",
+    "platform": "github",
+    "title": "Published: AI Portfolio Projects",
+    "summary": "Hybrid RAG with verified citations, multi-agent orchestration and an LLM gateway: 8 tested labs and an 8-week plan.",
+    "url": "https://github.com/ParthShuklaa/ai-portfolio-projects"
+  },
+  {
+    "date": "2026-12-07",
+    "platform": "github",
+    "title": "Published: Learn Python by Building",
+    "summary": "8 runnable beginner Python projects, calculator to FastAPI and an LLM chatbot, each with a step-by-step guide.",
+    "url": "https://github.com/ParthShuklaa/python-projects-tutorial"
+  },
+  {
     "date": "2026-11-30",
     "platform": "linkedin",
     "title": "Open-sourcing my trainer skills for Claude",

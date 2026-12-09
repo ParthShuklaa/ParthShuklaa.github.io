@@ -127,15 +127,24 @@ const analytics = profile.goatcounterCode
 
 // Learn hub (Sprint 5, US-20): Skill Switch cards. Hidden until learn.live is true,
 // so the site never links to a /skill-switch/ page that is not published yet.
+// Tutorial repo cards (US-25, US-26) show on their own, so the section appears before Skill Switch is live.
 const learn = profile.learn && profile.learn.live ? profile.learn : null;
+const tutorials = (profile.learn && profile.learn.tutorials) || [];
+const showLearn = Boolean(learn || tutorials.length);
 const learnLink = (anchor) => `${learn.url}#${anchor}`;
-const learnSection = learn
+const tutorialCards = tutorials.length
+  ? `${learn ? `<h3 class="learn-sub">${esc(profile.learn.tutorialsTitle || "Tutorials")}</h3>` : ""}
+  <div class="grid grid-2">${tutorials.map((t) => `<article class="service"><h3><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)} ↗</a></h3><p>${esc(t.body)}</p>${t.credit ? `<small>${esc(t.credit)}</small>` : ""}</article>`).join("")}</div>`
+  : "";
+const learnSection = showLearn
   ? `<section id="learn"><div class="wrap">
-  <p class="eyebrow">${esc(learn.eyebrow)}</p>
-  <h2>${esc(learn.title)}</h2>
-  <p class="lead">${esc(learn.lead)}</p>
+  <p class="eyebrow">${esc(profile.learn.eyebrow)}</p>
+  <h2>${esc(profile.learn.title)}</h2>
+  ${learn ? `<p class="lead">${esc(learn.lead)}</p>
   <div class="grid">${learn.skills.map((s) => `<article class="service"><h3><a href="${esc(learnLink(s.anchor))}" target="_blank" rel="noopener">${esc(s.title)} ↗</a></h3><p>${esc(s.body)}</p></article>`).join("")}</div>
   <p class="services-more"><a class="btn btn-gold" href="${esc(learnLink(learn.navigator.anchor))}" target="_blank" rel="noopener">${esc(learn.navigator.label)} ↗</a></p>
+  ` : `<p class="lead">Free, step-by-step projects you can build and put on your GitHub.</p>
+  `}${tutorialCards}
 </div></section>
 `
   : "";
@@ -217,6 +226,8 @@ ${analytics}
   .cert{display:flex;flex-direction:column;gap:4px}
   .cert .issuer{color:var(--gold);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
   .cert b{font-weight:500}.cert small{color:var(--dim)}
+.service small{color:var(--dim);font-size:.8rem}
+.learn-sub{font-size:1.1rem;margin:28px 0 12px}
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
   .skills h3{font-size:.95rem;color:var(--gold-light);margin-bottom:8px}
   .services-more{margin-top:20px}
@@ -232,7 +243,7 @@ ${analytics}
 <nav><div class="wrap">
   <a class="logo" href="#top">${esc(profile.name)}</a>
   <ul class="nav-links">
-    <li><a href="#updates">Updates</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li>${learn ? `<li><a href="#learn">Learn</a></li>` : ""}
+    <li><a href="#updates">Updates</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li>${showLearn ? `<li><a href="#learn">Learn</a></li>` : ""}
     <li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
   </ul>
   <a class="btn btn-gold" ${bookAttrs}>Book a call</a>

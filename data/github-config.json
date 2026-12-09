@@ -2,7 +2,9 @@
   "user": "ParthShuklaa",
   "include": [
     "ai-adoption-readiness-check",
-    "trainer-skills-for-claude"
+    "trainer-skills-for-claude",
+    "python-projects-tutorial",
+    "ai-portfolio-projects"
   ],
   "includeTopics": [
     "claude",
