@@ -31,7 +31,8 @@
     "tutorialsTitle": "Build-along tutorials",
     "tutorials": [
       { "title": "Learn Python by Building", "url": "https://github.com/ParthShuklaa/python-projects-tutorial", "body": "8 runnable beginner projects, from a calculator to FastAPI, an LLM chatbot, NLP, ML and the Notion API, each with a step-by-step guide.", "credit": "Project ideas: @careerwidnadeem" },
-      { "title": "AI Portfolio Projects", "url": "https://github.com/ParthShuklaa/ai-portfolio-projects", "body": "3 AI portfolio projects: hybrid RAG with verified citations, supervised multi-agent orchestration and an LLM gateway with fallback routing. 8 tested labs and an 8-week plan." }
+      { "title": "AI Portfolio Projects", "url": "https://github.com/ParthShuklaa/ai-portfolio-projects", "body": "3 AI portfolio projects: hybrid RAG with verified citations, supervised multi-agent orchestration and an LLM gateway with fallback routing. 8 tested labs and an 8-week plan." },
+      { "title": "Full-Stack AI: 5-day learner hub", "url": "https://parthshuklaa.github.io/learn/fullstack-ai-prep/", "body": "Day-by-day prep for a governed AI app with React, Express and a Python agent service: AI-assisted coding, SLMs and RAG, agents with approvals, evals and guardrails, multi-agent and deploy. Free resources, best practices, future scope and a skills checklist." }
     ]
   },
   "trainer": {

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Full-Stack AI prep hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--alt:light-dark(#f4f8f8,#111c1f);--card:light-dark(#ffffff,#152226);--ink:light-dark(#14161a,#e8eeee);--mute:light-dark(#596067,#9fb0b2);--teal:#0b5d63;--tl:light-dark(#0b5d63,#6cc9cf);--rule:light-dark(#dde3e5,#25343a);--hi:light-dark(#e3f1f1,#183034);--ok:light-dark(#1d7a4a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+a{color:var(--tl);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid #6cc9cf;outline-offset:2px}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.brand{font:700 15px Inter,sans-serif;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand i{display:inline-block;width:10px;height:10px;background:var(--teal);margin-right:8px;font-style:normal}
+.tabs{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;border-radius:999px}
+.tabs a:hover{color:var(--ink);background:var(--alt)}
+.tabs a.on{color:#fff;background:var(--teal)}
+.tabs a.past::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.prog{font-size:13px;color:var(--mute);white-space:nowrap}
+.prog b{color:var(--ink)}
+@media(max-width:700px){.prog{display:none}}
+</style>
+<nav class="bar" aria-label="Days">
+<div class="wrap"><a class="brand" href="#top"><i></i>Prep hub</a><div class="tabs" id="tabs"></div><span class="prog" id="prog"></span></div>
+</nav>
+
+<style>
+.hero{background:var(--teal);color:#fff;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{font-size:14px;color:#bfe2e3;margin:0 0 14px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p.lead{font-size:17px;color:#dcefef;max-width:52ch;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.cta .p{background:#fff;color:var(--teal)}
+.cta .s{color:#fff;border:1px solid #8fcbce}
+.cta a:hover{filter:brightness(1.08)}
+.dia{width:100%;height:auto;display:block}
+.dia text{font-family:Inter,sans-serif}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
+</style>
+<header class="band hero" id="top">
+<div class="wrap">
+<div class="hgrid">
+<div>
+<p class="kick">Full-Stack AI upskilling · learner hub</p>
+<h1>Five days to a governed AI app you can ship</h1>
+<p class="lead">Your React and Express app stays yours. One Python agent service sits behind four fixed endpoints. Revise Days 1 and 2 here, and spend 20 minutes each evening on the next day's prep.</p>
+<div class="cta"><a class="p" href="#day3">Next up: Day 3</a><a class="s" href="#day1">Revise Day 1</a></div>
+</div>
+<svg class="dia" viewBox="0 0 520 330" role="img" aria-label="Architecture: React talks to Express, which owns login, RBAC and audit, and calls the Python agent service through four endpoints">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4f2f2"/></linearGradient></defs>
+<rect x="10" y="20" width="150" height="250" rx="14" fill="#0a4e53"/>
+<rect x="18" y="28" width="134" height="234" rx="10" fill="url(#g1)"/>
+<rect x="30" y="44" width="110" height="10" rx="5" fill="#0b5d63" opacity=".8"/>
+<rect x="30" y="66" width="80" height="8" rx="4" fill="#9cc7c9"/>
+<rect x="30" y="90" width="110" height="46" rx="6" fill="#d3e9ea"/>
+<rect x="30" y="146" width="52" height="30" rx="6" fill="#ff7a59"/>
+<rect x="88" y="146" width="52" height="30" rx="6" fill="#d3e9ea"/>
+<rect x="30" y="188" width="110" height="8" rx="4" fill="#9cc7c9"/><rect x="30" y="204" width="90" height="8" rx="4" fill="#9cc7c9"/>
+<text x="85" y="292" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">React</text>
+<text x="85" y="310" fill="#bfe2e3" font-size="12" text-anchor="middle">run, approve, trace</text>
+<path d="M160 145 H196" stroke="#bfe2e3" stroke-width="2"/><path d="M190 139 l8 6 -8 6" fill="none" stroke="#bfe2e3" stroke-width="2"/>
+<rect x="198" y="70" width="128" height="150" rx="12" fill="#0a4e53" stroke="#5fb0b5"/>
+<text x="262" y="102" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">Express</text>
+<g font-size="12" fill="#dcefef" text-anchor="middle"><rect x="214" y="116" width="96" height="24" rx="12" fill="#11666c"/><text x="262" y="132">JWT login</text>
+<rect x="214" y="146" width="96" height="24" rx="12" fill="#11666c"/><text x="262" y="162">RBAC</text>
+<rect x="214" y="176" width="96" height="24" rx="12" fill="#11666c"/><text x="262" y="192">Audit · MongoDB</text></g>
+<g font-size="11.5" fill="#fff"><text x="336" y="98">POST /runs</text><text x="336" y="128">GET /stream</text><text x="336" y="158">POST /approve</text><text x="336" y="188">GET /trace</text></g>
+<g stroke="#bfe2e3" stroke-width="1.5"><path d="M326 104 H420"/><path d="M326 134 H420"/><path d="M326 164 H420"/><path d="M326 194 H420"/></g>
+<rect x="420" y="40" width="94" height="210" rx="12" fill="#ffffff"/>
+<rect x="420" y="40" width="94" height="210" rx="12" fill="none" stroke="#ff7a59" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="467" y="72" fill="#0b5d63" font-size="14" font-weight="700" text-anchor="middle">Python</text>
+<text x="467" y="89" fill="#0b5d63" font-size="12" text-anchor="middle">agent service</text>
+<g fill="#e3f1f1"><circle cx="447" cy="122" r="11"/><circle cx="487" cy="122" r="11"/><circle cx="467" cy="162" r="11"/><circle cx="447" cy="204" r="11"/><circle cx="487" cy="204" r="11"/></g>
+<g stroke="#0b5d63" stroke-width="1.5"><path d="M452 131 L462 153"/><path d="M482 131 L472 153"/><path d="M462 171 L452 195"/><path d="M472 171 L482 195"/></g>
+<text x="467" y="238" fill="#596067" font-size="11" text-anchor="middle">LangGraph</text>
+<text x="262" y="246" fill="#bfe2e3" font-size="12" text-anchor="middle">Only user_id and role cross the seam</text>
+</svg>
+</div>
+<ol class="tl" id="tl"></ol>
+</div>
+</header>
+
+<style>
+.tl{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #3f8f94}
+.tl li a{display:block;color:#fff;text-decoration:none;padding:16px 14px 22px 0;position:relative}
+.tl li a::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#3f8f94;border:2px solid var(--teal)}
+.tl li.done a::before{background:#5fd39a}
+.tl li.next a::before{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.tl small{display:block;font-size:12.5px;color:#a9d6d8}
+.tl b{display:block;font:400 19px/1.15 "Libre Caslon Text",Georgia,serif;margin-top:4px}
+.tl a:hover b{text-decoration:underline}
+@media(max-width:760px){.tl{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}.tl li a{border-top:1px solid #3f8f94}}
+</style>
+
+<style>
+.rhythm{background:var(--alt)}
+.rhythm h2{font-size:clamp(26px,3vw,34px)}
+.rhythm p.sub{color:var(--mute);margin:8px 0 0}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps li{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.steps b{display:block;color:var(--tl);font-size:14px}
+.steps span{display:block;font-weight:600;margin-top:2px}
+.steps p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band rhythm">
+<div class="wrap">
+<h2>Every day runs the same way</h2>
+<p class="sub">An evaluator scores your repo each evening and names your weak areas, with a fix.</p>
+<ol class="steps" id="steps"></ol>
+</div>
+</section>
+
+<style>
+.day{border-top:1px solid var(--rule)}
+.dh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end}
+.num{font:400 clamp(64px,9vw,112px)/.8 "Libre Caslon Text",Georgia,serif;color:var(--tl)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--hi);color:var(--tl)}
+.chip.done{color:var(--ok)}
+.chip.done::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.dh h2{font-size:clamp(28px,3.6vw,42px);margin-top:10px}
+.dh p{margin:8px 0 0;color:var(--mute);font-size:17px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;margin-top:34px;align-items:start}
+.feat{display:block;text-decoration:none;color:inherit;background:var(--teal);color:#fff;border-radius:16px;padding:22px 24px}
+.feat small{color:#bfe2e3;font-size:13px;font-weight:600}
+.feat b{display:block;font:400 22px/1.2 "Libre Caslon Text",Georgia,serif;margin:6px 0 8px}
+.feat p{margin:0;color:#dcefef;font-size:15px}
+.feat span{display:inline-block;margin-top:12px;font-size:14px;font-weight:600}
+.feat:hover span{text-decoration:underline}
+h3{font-size:21px;margin:30px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cards a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;transition:border-color .15s,transform .15s}
+.cards a:hover{border-color:var(--tl);transform:translateY(-2px)}
+.cards small{display:block;font-size:12.5px;color:var(--mute)}
+.cards b{display:block;font-size:15.5px;color:var(--tl);margin:2px 0 4px;line-height:1.35}
+.cards p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.5}
+.check{background:var(--alt);border-radius:16px;padding:22px;position:sticky;top:84px}
+.check h3{margin:0 0 4px}
+.meter{height:8px;background:var(--rule);border-radius:4px;margin:12px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.mt{font-size:13px;color:var(--mute)}
+.check ul{list-style:none;margin:14px 0 0;padding:0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--rule);cursor:pointer;font-size:15px;line-height:1.45}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check label span{flex:none;width:22px;height:22px;border:2px solid var(--tl);border-radius:6px;display:grid;place-items:center;margin-top:1px}
+.check input:checked+span{background:var(--ok);border-color:var(--ok)}
+.check input:checked+span::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:checked~em{color:var(--mute);text-decoration:line-through}
+.check em{font-style:normal}
+.art{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:14.5px}
+.art b{display:block;color:var(--tl);font-size:13px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px}
+.bp{list-style:none;margin:0;padding:0}
+.bp li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--rule);font-size:15.5px}
+.bp li::before{content:"";width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--hi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l3 3 5-6' fill='none' stroke='%230b5d63' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat}
+.bp b{font-weight:600}
+.fs{display:grid;gap:12px}
+.fs a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:inherit;border:1px dashed var(--tl);border-radius:12px;padding:14px 16px}
+.fs a:hover{background:var(--hi)}
+.fs b{display:block;color:var(--tl);font-size:15.5px}
+.fs p{margin:2px 0 0;color:var(--mute);font-size:14.5px}
+.fs svg{width:20px;height:20px;stroke:var(--tl)}
+@media(max-width:900px){.dgrid,.more{grid-template-columns:1fr}.check{position:static}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.dh{grid-template-columns:1fr}}
+</style>
+<main id="days"></main>
+
+<style>
+.ramp{background:var(--alt)}
+.ramp h2{font-size:clamp(26px,3vw,34px)}
+.ramp p.sub{color:var(--mute);margin:8px 0 0}
+table{border-collapse:collapse;width:100%;margin-top:22px;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--tl);background:var(--hi)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.help div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.help b{display:block;margin-bottom:4px}
+.help p{margin:0;color:var(--mute);font-size:15px}
+footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mute);border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer button{font:inherit;color:var(--tl);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;min-height:44px}
+@media(max-width:600px){.help{grid-template-columns:1fr}}
+</style>
+<section class="band ramp">
+<div class="wrap">
+<h2>Python, if you think in JavaScript</h2>
+<p class="sub">You only write Python inside the agent service. These are the five things you need.</p>
+<div class="scroll"><table>
+<thead><tr><th>In Python</th><th>You already know it as</th><th>Learn it here</th></tr></thead>
+<tbody id="ramp"></tbody>
+</table></div>
+<div class="help">
+<div><b>Stuck on setup?</b><p>Don't fix installs alone. Post the error in the batch group and switch to the Codespace or VM.</p></div>
+<div><b>Your starter repo</b><p>The case-study and capstone repo links are in your batch group. Your project lives in projects/&lt;your id&gt;/.</p></div>
+</div>
+</div>
+</section>
+<footer><div class="wrap"><span>All links go to free official courses and docs. Your ticks are saved in this browser only.</span><button type="button" id="reset">Clear my ticks</button></div></footer>
+
+<script>
+{
+const days=[
+{id:"day1",past:1,n:"Day 1",t:"AI-assisted development",s:"Your first tested change, with the AI as your pair and the tests as referee",
+pre:["GitHub Skills: Getting Started with GitHub Copilot","https://skills.github.com/","A short hands-on course in a repo. Redo it if Copilot Chat or agent mode still feels new."],
+res:[
+["Microsoft Learn: GitHub Copilot Fundamentals","https://learn.microsoft.com/training/paths/copilot/","Free learning path, and prep for the GH-300 Copilot certification."],
+["Copilot in VS Code","https://code.visualstudio.com/docs/copilot/overview","Chat, agent mode and custom instructions, the official docs."],
+["Claude Code docs","https://docs.claude.com/en/docs/claude-code/overview","The optional terminal assistant from the demo."],
+["pytest","https://docs.pytest.org/","How the acceptance tests run and how to read a failure."]],
+done:["Write a CONTEXT.md and show why the same prompt gets a better answer with it","Write a prompt as a spec: inputs, rules, errors and the tests that must pass","Spot when the assistant goes in circles and change strategy after three tries","Review AI-written tests by breaking the rule on purpose: no red means no test","Log the basic vs higher model gaps in ai-log/day-1.md"],
+art:"Day 1 acceptance tests green, CONTEXT.md and ai-log/day-1.md committed",
+bp:[["Context before code.","Tell the assistant which files, rules and commands matter, and what not to touch."],["You own every line.","Read the diff before you accept it; confidence is not correctness."],["Tests are the referee.","Run them after every AI change, and ask for the failing test first."],["Small steps.","One rule per prompt and one commit per green step, so a bad suggestion is easy to undo."],["Never paste secrets or client data.","Keys and real records stay out of prompts and chats."]],
+fs:[["Copilot coding agent","https://docs.github.com/copilot","Assign an issue and review the pull request it opens."],["Spec-driven development","https://github.com/github/spec-kit","GitHub's Spec Kit turns a written spec into plan, tasks and code."],["MCP in your editor","https://modelcontextprotocol.io","Give the assistant safe access to docs, tickets and databases."]]},
+{id:"day2",past:1,n:"Day 2",t:"Core AI, SLMs, vLLM, RAG and fine-tuning",s:"Choose the smallest model that does the job, and call it from your MERN app",
+pre:["vLLM: OpenAI-compatible server","https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html","The one idea for MERN learners: change baseURL and the openai npm package talks to your own model."],
+res:[
+["Hugging Face LLM Course","https://huggingface.co/learn/llm-course","Free course on how models, tokens and fine-tuning work."],
+["PEFT: LoRA","https://huggingface.co/docs/peft","The library behind the Colab LoRA fine-tuning demo."],
+["Azure OpenAI fine-tuning","https://learn.microsoft.com/azure/ai-services/openai/how-to/fine-tuning","The managed option we compared with Colab LoRA."],
+["Microsoft GraphRAG","https://microsoft.github.io/graphrag/","For the RAG vs Graph RAG notebook."],
+["openai npm package","https://github.com/openai/openai-node","The baseURL option used in the MERN bridge."]],
+done:["Explain temperature, top-p and max tokens, and what each changes","Run the SLM vs GPT-4o comparison on your 20 project questions","Set a router threshold so hard cases fall back to the bigger model","Tell when to use RAG, Graph RAG or fine-tuning","Call a vLLM model from Express by changing baseURL only"],
+art:"reports/day2_comparison.csv and docs/decision_note.md, citing your own numbers",
+bp:[["Measure on your own questions.","A leaderboard score says little about your domain; 20 real questions do."],["Smallest model that passes.","Use the SLM by default and route only hard cases to the large model."],["Ask for structure.","Request JSON against a schema and validate it; add a fallback chain for bad output."],["RAG for knowledge, fine-tuning for behaviour.","Fine-tune for format and tone, not for facts that change."],["Keep the model behind config.","One baseURL and model name in .env, so switching costs no code."]],
+fs:[["Quantization","https://docs.vllm.ai/","Run models in 4 or 8 bit for cheaper, faster serving."],["Small models on device","https://azure.microsoft.com/products/phi","Phi-class models running on laptops and phones, offline."],["Model routers","https://learn.microsoft.com/azure/ai-foundry/","Managed routing that picks a model per request for cost and quality."]]},
+{id:"day3",n:"Day 3",t:"Custom agents with human approval",s:"Your agent pauses before the risky action and a manager approves it",
+pre:["DeepLearning.AI: AI Agents in LangGraph","https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/","Watch the lessons on LangGraph components and on persistence and streaming. They're the exact pattern in graph.py."],
+res:[
+["LangChain Academy: Introduction to LangGraph","https://academy.langchain.com/courses/intro-to-langgraph","Free official course. Module 3 covers human-in-the-loop: breakpoints, editing state, resuming."],
+["LangGraph docs (Python)","https://docs.langchain.com/oss/python/langgraph/overview","Look up interrupts and checkpointers when your run won't resume."],
+["Pydantic","https://docs.pydantic.dev/latest/","Tool input schemas. Think of it as zod for Python."],
+["LangGraph.js (stretch)","https://docs.langchain.com/oss/javascript/langgraph/overview","Rebuild the same graph in Node if you finish early."]],
+done:["The agent finishes 3 sample requests end to end","At least 3 domain tools in projects/<id>/tools.py, each with an input schema","The risky tool returns awaiting_approval; a manager approve resumes the run","An analyst calling approve gets 403 from Express","Express sends the agent only user_id and role, never the JWT"],
+art:"A run that pauses and resumes, with audit rows in MongoDB",
+bp:[["One job per tool.","Small tools with specific, domain-worded descriptions; the model picks tools by their descriptions."],["Never let the model approve itself.","Every write or irreversible action sits behind an interrupt and a human decision."],["Validate, then return clean errors.","Check tool inputs with a schema and return a structured error the agent can recover from, not a stack trace."],["Persist state.","Use a database checkpointer, not in-memory, so a run survives a restart."],["Security lives in code, not prompts.","RBAC and audit sit in Express; a prompt saying \"only managers\" is not a control."]],
+fs:[["Model Context Protocol (MCP)","https://modelcontextprotocol.io","Publish your tools once and reuse them across agents and apps."],["Long-term memory","https://academy.langchain.com/courses/intro-to-langgraph","LangGraph Store keeps facts across sessions (Academy Module 5)."],["Microsoft Agent Framework","https://github.com/microsoft/agent-framework","Microsoft's open-source SDK for enterprise agents in Python and .NET."]]},
+{id:"day4",n:"Day 4",t:"Tracing, evaluation and guardrails",s:"Prove the agent works, and show what it did and what it blocked",
+pre:["OWASP Top 10 for LLM Applications","https://genai.owasp.org/llm-top-10/","Read LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure and LLM06 Excessive Agency. Your guardrails and golden cases come from these."],
+res:[
+["Azure AI Content Safety: Prompt Shields","https://learn.microsoft.com/azure/ai-services/content-safety/concepts/jailbreak-detection","How direct and document-based injection attacks are detected."],
+["Langfuse docs","https://langfuse.com/docs","Traces, tokens, cost and latency for each run."],
+["OpenTelemetry for Node.js","https://opentelemetry.io/docs/languages/js/getting-started/nodejs/","How one trace ID crosses Express and the agent service."],
+["Ragas","https://docs.ragas.io/","Metrics for scoring AI answers, behind the eval runner."],
+["Zod","https://zod.dev","Validate input in Express before it reaches the agent."]],
+done:["One trace ID spans Express and the agent","golden.jsonl has at least 20 cases, 3 of them injection attempts","The CI gate fails below your threshold, and a red run exists in history","An injected document is blocked and a disallowed tool call is refused","No PII appears in your traces"],
+art:"Trace screenshot, eval report, and a red then green CI run",
+bp:[["Treat evals like unit tests.","Version golden cases with the code and let a score below threshold block the merge."],["Golden sets need bad cases.","Mix real questions, edge cases and attacks, and always cover the risky action."],["Retrieved text is untrusted input.","Documents and tool results can carry injected instructions, so shield them, not just the user prompt."],["Redact before you log.","Log IDs, tokens, cost and latency; mask PII before it reaches a trace."],["Fail loudly in the UI.","A blocked request shows the user a clear reason, never a silent empty answer."]],
+fs:[["Automated red teaming with PyRIT","https://github.com/Azure/PyRIT","Microsoft's open-source tool for generating and running attacks against your app."],["Online evaluation","https://langfuse.com/docs","Score live production traces, not only the golden set, and alert on drops."],["LLM-as-judge, calibrated","https://docs.ragas.io/","Judge models scale review, but check them against human labels first."]]},
+{id:"day5",n:"Day 5",t:"Multi-agent and deploy",s:"Split one agent into specialists with least-privilege permissions, then go live",
+pre:["Microsoft: AI Agents for Beginners","https://github.com/microsoft/ai-agents-for-beginners","Read the multi-agent design pattern lesson. It's the supervisor idea before you open supervisor.py."],
+res:[
+["LangChain Academy: Introduction to LangGraph, Module 4","https://academy.langchain.com/courses/intro-to-langgraph","Sub-graphs and map-reduce, the building blocks for several agents."],
+["Azure Container Apps","https://learn.microsoft.com/azure/container-apps/","Where the agent and API containers run."],
+["Azure Key Vault","https://learn.microsoft.com/azure/key-vault/general/overview","Secrets out of the repo, read with a managed identity."],
+["Docker Compose","https://docs.docker.com/compose/","Run mongo, agent, api and web together locally."],
+["GitHub Actions","https://docs.github.com/actions","Your CI gate from Day 4 runs here."]],
+done:["The supervisor routes to Retriever, Analyst and Actioner","The Retriever has no write tool, and your permission YAML matches the code","A turn limit stops a loop and a token budget stops a long run","No secrets in the repo; Key Vault and managed identity are used","The live URL health check returns 200, and a rollback step is written down"],
+art:"Per-agent permission table and a live URL, then the capstone evidence pack",
+bp:[["Start with one agent.","Split only when roles need different tools or permissions; more agents means more cost and failure points."],["Least privilege per agent.","The permission file is the source of truth, and a test proves the code matches it."],["Always set hard limits.","Turn limit, token budget and timeouts on every run, so a loop can't run up a bill."],["No secrets in the repo.","Key Vault plus managed identity; rotate anything that ever got committed."],["Ship with a way back.","Health checks, a written rollback, and one change per deploy."]],
+fs:[["Agent2Agent (A2A) protocol","https://a2a-protocol.org","Open standard for agents in different services and vendors to call each other."],["Scale-out on AKS","https://learn.microsoft.com/azure/aks/","When Container Apps isn't enough: queues, autoscaling, many agent workers."],["Event-driven agents","https://learn.microsoft.com/azure/service-bus-messaging/","Agents triggered by messages and events instead of only chat."]]}
+];
+const ramp=[
+["async / await","async / await, the same","https://docs.python.org/3/library/asyncio.html"],
+["dict","a plain object","https://docs.python.org/3/tutorial/datastructures.html"],
+["Pydantic model","a zod schema","https://docs.pydantic.dev/latest/"],
+["FastAPI","Express","https://fastapi.tiangolo.com/tutorial/"],
+["venv + pip","npm and node_modules","https://docs.python.org/3/tutorial/venv.html"]];
+const steps=[["Morning","Merge","Merge the new dayN branch. Your projects/ folder is never overwritten."],["First 15 min","Fix","Fixes for the batch's top weak areas from last night's report."],["5:00 pm","Submit","Push and tag dayN-submit."],["Evening","Review and prep","Read reports/dayN.md in your repo, then do the next day's 20-minute item."]];
+document.getElementById('steps').innerHTML=steps.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span><p>${s[2]}</p></li>`).join('');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const host=u=>u.replace('https://','').split('/')[0].replace(/^www\./,'');
+const nextId=(days.find(d=>!d.past)||{}).id;
+const short={day1:"AI as your pair",day2:"Pick the right model",day3:"Custom agents",day4:"Trust the agent",day5:"Many agents, live"};
+document.getElementById('tabs').innerHTML=days.map(d=>`<a href="#${d.id}" data-id="${d.id}" class="${d.past?'past':''}">${d.n}</a>`).join('');
+document.getElementById('tl').innerHTML=days.map(d=>`<li class="${d.past?'done':d.id===nextId?'next':''}"><a href="#${d.id}"><small>${d.n} · ${d.past?'Done':d.id===nextId?'Up next':'Coming'}</small><b>${short[d.id]}</b></a></li>`).join('');
+const arrow='<svg viewBox="0 0 20 20" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>';
+document.getElementById('days').innerHTML=days.map(d=>`
+<section class="band day" id="${d.id}"><div class="wrap">
+<div class="dh"><div class="num" aria-hidden="true">${d.n.split(' ')[1]}</div>
+<div><span class="chip ${d.past?'done':''}">${d.past?'Done · revise':d.id===nextId?'Up next':'Coming up'}</span><h2>${d.n}: ${d.t}</h2><p>${d.s}</p></div></div>
+<div class="dgrid">
+<div>
+<a class="feat" href="${d.pre[1]}"><small>${d.past?'Revise · 20 minutes':'Before class · 20 minutes'}</small><b>${d.pre[0]}</b><p>${d.pre[2]}</p><span>Open ${host(d.pre[1])} →</span></a>
+<h3>Go deeper</h3>
+<div class="cards">${d.res.map(r=>`<a href="${r[1]}"><small>${host(r[1])}</small><b>${r[0]}</b><p>${r[2]}</p></a>`).join('')}</div>
+</div>
+<aside class="check" aria-label="${d.n} checklist">
+<h3>${d.past?'You can now':'Done looks like'}</h3>
+<div class="meter"><i id="m-${d.id}"></i></div><div class="mt" id="t-${d.id}"></div>
+<ul>${d.done.map((x,i)=>`<li><label><input type="checkbox" id="${d.id}-c${i}" data-day="${d.id}"><span></span><em>${esc(x)}</em></label></li>`).join('')}</ul>
+<p class="art"><b>${d.past?'Committed':'Commit by 5 pm'}</b>${esc(d.art)}</p>
+</aside>
+</div>
+<div class="more">
+<div><h3>Best practices</h3><ul class="bp">${d.bp.map(b=>`<li><span><b>${b[0]}</b> ${esc(b[1])}</span></li>`).join('')}</ul></div>
+<div><h3>Future scope</h3><div class="fs">${d.fs.map(f=>`<a href="${f[1]}"><span><b>${f[0]}</b><p>${esc(f[2])}</p></span>${arrow}</a>`).join('')}</div></div>
+</div>
+</div></section>`).join('');
+document.getElementById('ramp').innerHTML=ramp.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><a href="${r[2]}">${host(r[2])}</a></td></tr>`).join('');
+const KEY='fsai-prep-ticks-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const boxes=[...document.querySelectorAll('.check input')];
+const paint=()=>{let all=0,tot=0;days.forEach(d=>{const b=boxes.filter(x=>x.dataset.day===d.id),n=b.filter(x=>x.checked).length;all+=n;tot+=b.length;document.getElementById('m-'+d.id).style.width=(n/b.length*100)+'%';document.getElementById('t-'+d.id).textContent=n+' of '+b.length+' ticked'});document.getElementById('prog').innerHTML='<b>'+all+'</b> of '+tot+' skills ticked'};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}paint()})});
+document.getElementById('reset').addEventListener('click',()=>{saved={};try{localStorage.removeItem(KEY)}catch(e){}boxes.forEach(b=>b.checked=false);paint()});
+paint();
+const tabs=[...document.querySelectorAll('.tabs a')];
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.dataset.id===e.target.id));const t=tabs.find(t=>t.dataset.id===e.target.id);if(t)t.scrollIntoView({block:'nearest',inline:'nearest'})}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.day').forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
