@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-17",
+    "platform": "blog",
+    "title": "Case study: a governed AI agent pilot for a Big Four firm",
+    "summary": "11 engineers, 6 days: agents behind four endpoints, human approval before every write, RBAC checked twice, daily scored progress.",
+    "url": "https://parthshuklaa.github.io/case-studies/governed-ai-agent-pilot/"
+  },
+  {
     "date": "2026-12-07",
     "platform": "github",
     "title": "Published: AI Portfolio Projects",
