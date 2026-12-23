@@ -53,5 +53,19 @@ read("projects.json").forEach((pr, i) => {
   if (!isUrl(pr.repo)) errors.push(`projects.json[${i}]: bad repo url`);
   for (const k of ["title", "problem", "summary"]) if (!pr[k]) errors.push(`projects.json[${i}]: missing ${k}`);
 });
+// Skilling Playbook (US-31, US-32).
+const pb = read("playbook.json");
+if (typeof pb.live !== "boolean") errors.push("playbook.json: live must be true or false");
+for (const k of ["navLabel", "ctaLabel", "title", "description", "opening", "idea"]) if (!pb[k]) errors.push(`playbook.json: missing ${k}`);
+(pb.groups || []).forEach((g, i) => {
+  if (!/^[a-z0-9-]+$/.test(g.id || "") || !g.title) errors.push(`playbook.json: groups[${i}] needs title and a lowercase-with-hyphens id`);
+  (g.items || []).forEach((it, j) => {
+    for (const k of ["dont", "do", "basis"]) if (!it[k]) errors.push(`playbook.json: groups[${i}].items[${j}] missing ${k}`);
+    if (it.sourceUrl && !/^https:\/\//.test(it.sourceUrl)) errors.push(`playbook.json: groups[${i}].items[${j}].sourceUrl must start with https://`);
+  });
+});
+const questions = (pb.checklist?.stages || []).flatMap((s) => s.questions || []);
+if (!pb.checklist?.title || !pb.checklist?.closing) errors.push("playbook.json: checklist needs title and closing");
+if (questions.length !== 12 || questions.some((q) => !q)) errors.push(`playbook.json: checklist needs 12 questions, found ${questions.filter(Boolean).length}`);
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("Data files OK");

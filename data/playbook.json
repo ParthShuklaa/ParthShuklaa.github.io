@@ -1,0 +1,100 @@
+{
+  "live": false,
+  "navLabel": "Playbook",
+  "ctaLabel": "Skilling checklist",
+  "title": "Skilling Playbook",
+  "description": "Do's and don'ts for planning a skilling programme that solves real work problems, for L&D teams and vendor solutioning teams.",
+  "opening": "Your dashboard can say the programme worked while the team works exactly as before. Here is how I plan so that doesn't happen.",
+  "idea": "L&D teams are often measured on reporting, while the people in the room want their daily tech problems solved. Every point below is about closing that gap.",
+  "groups": [
+    {
+      "id": "ld-teams",
+      "title": "For L&D teams",
+      "items": [
+        {
+          "dont": "Set attendance, completion and feedback scores as the goal",
+          "do": "Collect 3 to 5 live problems from learners first, then report problems solved next to completion",
+          "basis": "Seen in my programmes. In a 2010 McKinsey survey, only a quarter of respondents said training measurably improved performance.",
+          "sourceUrl": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/getting-more-from-your-training-programs"
+        },
+        {
+          "dont": "Put every skill level in one batch",
+          "do": "Run a short diagnostic, then split into two tracks or give beginners a pre-work week",
+          "basis": "Seen in my programmes.",
+          "sourceUrl": ""
+        },
+        {
+          "dont": "Let managers drop out once training ends",
+          "do": "Give each manager one 90-second check per learner, for several weeks",
+          "basis": "Seen in my programmes. Training Industry reports that supervisor support is linked to on-the-job use more than twice as strongly as peer support.",
+          "sourceUrl": "https://trainingindustry.com/articles/workforce-development/who-really-determines-whether-training-transfers-to-the-job/"
+        },
+        {
+          "dont": "Rely on learners rating themselves",
+          "do": "Have managers rate the target behaviours before the programme and again at quarter end",
+          "basis": "Recommended by Training Industry.",
+          "sourceUrl": "https://trainingindustry.com/articles/workforce-development/who-really-determines-whether-training-transfers-to-the-job/"
+        }
+      ]
+    },
+    {
+      "id": "solutioning-teams",
+      "title": "For vendor solutioning teams",
+      "items": [
+        {
+          "dont": "Sell a table of contents before discovery",
+          "do": "Send a one-page problem statement first and mark any early TOC \"draft until discovery\"",
+          "basis": "Seen in my programmes.",
+          "sourceUrl": ""
+        },
+        {
+          "draft": true,
+          "dont": "Take the brief only from L&D",
+          "do": "Speak to one delivery manager and two future learners before pricing",
+          "basis": "Awaiting Parth's OK.",
+          "sourceUrl": ""
+        },
+        {
+          "draft": true,
+          "dont": "Promise one TOC for a mixed batch",
+          "do": "Price the diagnostic and a second track as named line items",
+          "basis": "Awaiting Parth's OK.",
+          "sourceUrl": ""
+        },
+        {
+          "draft": true,
+          "dont": "End the proposal on the last training day",
+          "do": "Include a 30-day follow-up with managers in scope and price",
+          "basis": "Awaiting Parth's OK.",
+          "sourceUrl": ""
+        }
+      ]
+    }
+  ],
+  "checklist": {
+    "title": "12 questions to answer before you approve a skilling programme",
+    "stages": [
+      { "title": "Before the TOC", "questions": [
+        "Which business problem should look different in 90 days?",
+        "Which daily tasks are slowing the learners down now?",
+        "Who, outside L&D, wants this to succeed?",
+        "What will we report besides attendance and completion?"
+      ] },
+      { "title": "Before Day 1", "questions": [
+        "What did the skill diagnostic show, and do we need two tracks?",
+        "Do labs, logins and permissions work on a learner's own machine?",
+        "Which real work example will the capstone use?",
+        "Has each manager agreed what to look for afterwards?"
+      ] },
+      { "title": "During", "questions": [
+        "How will we know by Day 2 that the level is wrong?",
+        "Who can approve a change to the plan mid-programme?"
+      ] },
+      { "title": "After", "questions": [
+        "What will each learner apply in the first two weeks?",
+        "When do managers rate the change, and who sees the result?"
+      ] }
+    ],
+    "closing": "Stuck on more than three of these? Send me your answers and we'll go through them on a 20-minute call."
+  }
+}

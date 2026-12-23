@@ -3,7 +3,7 @@
 // Edit content in data/*.json, then run: node scripts/build.mjs
 // (The GitHub Action in .github/workflows/site.yml runs this automatically.)
 
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
 const profile = read("profile.json");
@@ -149,6 +149,15 @@ const learnSection = showLearn
 `
   : "";
 
+// Skilling Playbook (Sprint 7, US-31 to US-33). Hidden until playbook.live is true.
+// To preview it locally without publishing: npm run build -- --preview
+const pb = read("playbook.json");
+const showPlaybook = pb.live || process.argv.includes("--preview");
+const CHECKLIST_PDF = "skilling-checklist.pdf";
+const checklistFile = existsSync(new URL(`../${CHECKLIST_PDF}`, import.meta.url)) ? CHECKLIST_PDF : "checklist.html";
+// GoatCounter counts clicks on links that carry this attribute.
+const checklistAttrs = `href="/${checklistFile}" target="_blank" rel="noopener" data-goatcounter-click="checklist-open"`;
+
 const title = `${profile.name} | ${profile.headline}`;
 const description = `${profile.name}: ${profile.headline}. ${profile.subhead}. ${profile.stats[0].value} ${profile.stats[0].label.toLowerCase()}.`;
 
@@ -243,7 +252,7 @@ ${analytics}
 <nav><div class="wrap">
   <a class="logo" href="#top">${esc(profile.name)}</a>
   <ul class="nav-links">
-    <li><a href="#updates">Updates</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li>${showLearn ? `<li><a href="#learn">Learn</a></li>` : ""}
+    ${showPlaybook ? `<li><a href="/playbook/">${esc(pb.navLabel)}</a></li>` : `<li><a href="#updates">Updates</a></li>`}<li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li>${showLearn ? `<li><a href="#learn">Learn</a></li>` : ""}
     <li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
   </ul>
   <a class="btn btn-gold" ${bookAttrs}>Book a call</a>
@@ -256,7 +265,7 @@ ${analytics}
   <p class="intro">${esc(profile.intro)}</p>
   <div class="cta">
     <a class="btn btn-gold" ${bookAttrs}>Book a call</a>
-    <a class="btn btn-ghost" href="#projects">View projects</a>
+    ${showPlaybook ? `<a class="btn btn-ghost" ${checklistAttrs}>${esc(pb.ctaLabel)}</a>` : `<a class="btn btn-ghost" href="#projects">View projects</a>`}
     <a class="btn btn-ghost" href="${esc(profile.readinessCheckUrl)}" target="_blank" rel="noopener">AI readiness check ↗</a>
   </div>
   <div class="stats">${profile.stats.map((s) => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span>${s.note ? `<small>${esc(s.note)}</small>` : ""}</div>`).join("")}</div>
@@ -623,7 +632,7 @@ ${rssItems}
 
 // resume-lines.html is unlisted (noindex), so it is left out of the sitemap.
 const today = new Date().toISOString().slice(0, 10);
-const sitemapPaths = ["/", "/how-this-site-works.html", "/trainer-profile.html", "/case-studies/governed-ai-agent-pilot/"];
+const sitemapPaths = ["/", "/how-this-site-works.html", "/trainer-profile.html", "/case-studies/governed-ai-agent-pilot/", ...(showPlaybook ? ["/playbook/", "/checklist.html"] : [])];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapPaths.map((p) => `  <url><loc>${esc(profile.siteUrl)}${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}${learn ? `\n  <url><loc>${esc(learn.url)}</loc><lastmod>${today}</lastmod></url>` : ""}
@@ -635,6 +644,133 @@ Allow: /
 
 Sitemap: ${profile.siteUrl}/sitemap.xml
 `;
+
+// ---------- playbook/index.html and checklist.html (US-31, US-32) ----------
+const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />`;
+// Items marked "draft": true stay in the data file and are never shown.
+const pbGroups = pb.groups.map((g) => ({ ...g, items: g.items.filter((i) => !i.draft) })).filter((g) => g.items.length);
+const pbItem = (i) => `<li class="pair">
+      <div class="dont"><span>Don't</span><p>${esc(i.dont)}</p></div>
+      <div class="do"><span>Do instead</span><p>${esc(i.do)}</p></div>
+      <p class="basis">${esc(i.basis)}${i.sourceUrl ? ` <a href="${esc(i.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</p>
+    </li>`;
+
+const playbookHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${seoHead({ title: `${pb.title} – ${profile.name}`, description: pb.description, path: "/playbook/" })}
+${analytics}
+${fonts}
+<style>
+  :root{--ink:#0D1117;--ink-2:#161D2B;--gold:#C8A96E;--gold-light:#E8CFA0;--text:#E8EDF5;--dim:#97A3BA;--border:rgba(255,255,255,.08);--green:#3ECFA8;--red:#F0938A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--text);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+  a{color:var(--gold-light)}
+  main{max-width:860px;margin:0 auto;padding:28px 24px 48px}
+  .back{font-size:.9rem}
+  h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;margin:28px 0 12px}
+  h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.9rem;margin:44px 0 14px;scroll-margin-top:16px}
+  .lede{font-size:1.15rem;margin-bottom:12px}
+  .idea{color:var(--dim);margin-bottom:22px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid var(--gold);color:var(--gold-light)}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .jump{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.95rem}
+  .pairs{list-style:none;display:grid;gap:14px}
+  .pair{background:var(--ink-2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+  .pair span{display:block;font-size:.8rem;font-weight:700;margin-bottom:4px}
+  .dont span{color:var(--red)}.do span{color:var(--green)}
+  .dont p{color:var(--dim)}
+  .basis{grid-column:1/-1;color:var(--dim);font-size:.88rem;border-top:1px solid var(--border);padding-top:10px}
+  .check{background:var(--ink-2);border:1px solid var(--gold);border-radius:12px;padding:24px;margin-top:44px}
+  .check h2{margin:0 0 8px}
+  .check p{color:var(--dim);margin-bottom:16px}
+  footer{border-top:1px solid var(--border);margin-top:48px;padding-top:20px;font-size:.88rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  @media (max-width:640px){main{padding:20px 16px 40px}.pair{grid-template-columns:1fr;padding:16px}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← ${esc(profile.name)}</a>
+  <h1>${esc(pb.title)}</h1>
+  <p class="lede">${esc(pb.opening)}</p>
+  <p class="idea">${esc(pb.idea)}</p>
+  <div class="actions"><a class="btn btn-gold" ${checklistAttrs}>Get the 12-question checklist</a></div>
+  <p class="jump">${pbGroups.map((g) => `<a href="#${esc(g.id)}">${esc(g.title)}</a>`).join("")}</p>
+  ${pbGroups.map((g) => `<h2 id="${esc(g.id)}">${esc(g.title)}</h2>
+  <ul class="pairs">${g.items.map(pbItem).join("")}</ul>`).join("\n  ")}
+  <section class="check">
+    <h2>Planning a programme now?</h2>
+    <p>${esc(pb.checklist.closing)}</p>
+    <div class="actions"><a class="btn btn-gold" ${checklistAttrs}>Open the checklist</a><a class="btn" ${bookAttrs}>Book a call</a></div>
+  </section>
+  <footer>
+    <span>© ${new Date().getFullYear()} ${esc(profile.name)}</span>
+    <span><a href="/">Home</a> · <a href="/#contact">Contact</a></span>
+  </footer>
+</main>
+</body>
+</html>
+`;
+
+let qNo = 0;
+const checklistHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${seoHead({ title: `${pb.checklist.title} – ${profile.name}`, description: pb.description, path: "/checklist.html" })}
+${analytics}
+${fonts}
+<style>
+  :root{--ink:#0D1117;--gold:#8A6D33;--text:#1B2230;--dim:#4F5B70;--line:#D9D3C5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#E9E6DF;color:var(--text);font:15px/1.5 'DM Sans',system-ui,sans-serif}
+  a{color:inherit}
+  .toolbar{max-width:210mm;margin:16px auto 0;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .toolbar button{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+  .sheet{background:#fff;max-width:210mm;margin:12px auto 24px;padding:15mm;box-shadow:0 2px 16px rgba(0,0,0,.12)}
+  h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1.1;padding-bottom:12px;border-bottom:2px solid var(--gold)}
+  h2{font-size:15px;color:var(--gold);margin:16px 0 4px}
+  ol{list-style:none}
+  li{display:grid;grid-template-columns:16px 24px 1fr;gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
+  li i{width:14px;height:14px;border:1.5px solid var(--dim);border-radius:3px;margin-top:4px}
+  li b{color:var(--gold)}
+  .closing{margin-top:18px;font-weight:700}
+  .contact{margin-top:6px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px}
+  @media (max-width:640px){.sheet{padding:20px 16px;margin:12px 0}h1{font-size:27px}}
+  @page{size:A4;margin:0}
+  @media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:none}.sheet{box-shadow:none;margin:0;max-width:none;width:210mm;height:296mm;overflow:hidden}}
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="/playbook/">← ${esc(pb.title)}</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+<main class="sheet">
+  <h1>${esc(pb.checklist.title)}</h1>
+  ${pb.checklist.stages.map((st) => `<h2>${esc(st.title)}</h2>
+  <ol>${st.questions.map((q) => `<li><i></i><b>${++qNo}</b><span>${esc(q)}</span></li>`).join("")}</ol>`).join("\n  ")}
+  <p class="closing">${esc(pb.checklist.closing)}</p>
+  <p class="contact"><span>${esc(profile.name)}, ${esc(profile.headline)}</span><a href="${esc(bookHref)}">${esc(bookText)}</a><a href="${esc(profile.siteUrl)}/">${esc(shortUrl(profile.siteUrl))}</a></p>
+</main>
+</body>
+</html>
+`;
+
+const pbDir = new URL("../playbook/", import.meta.url);
+const checklistPath = new URL("../checklist.html", import.meta.url);
+if (showPlaybook) {
+  mkdirSync(pbDir, { recursive: true });
+  writeFileSync(new URL("index.html", pbDir), playbookHtml);
+  writeFileSync(checklistPath, checklistHtml);
+} else {
+  // Switched off: remove the generated pages so they are not published.
+  rmSync(pbDir, { recursive: true, force: true });
+  rmSync(checklistPath, { force: true });
+}
 
 writeFileSync(new URL("../index.html", import.meta.url), html);
 writeFileSync(new URL("../trainer-profile.html", import.meta.url), trainerHtml);
@@ -648,3 +784,4 @@ console.log(`Also built how-this-site-works.html and robots.txt. Analytics: ${pr
 if (!hasTimes) console.log('Note: case-study.json timeSaved.before/after are empty, so the "Time saved" section is hidden.');
 if (!existsSync(new URL("../og-image.png", import.meta.url))) console.log("Note: og-image.png is missing. Run: npm run og-image");
 if (!tpReady) console.log(`Note: ${tpUrl || "trainerProfileUrl"} not found, so the "Download trainer profile (PDF)" link is hidden. Save the PDF, then rebuild.`);
+console.log(`Playbook: ${pb.live ? "live" : showPlaybook ? "preview only (run npm run build before committing)" : "off (playbook.live is false)"}`);

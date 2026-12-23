@@ -99,6 +99,38 @@ Sprint 4: US-16, US-17, US-18. Follow CLAUDE.md. Skip US-14 embeds.
 Commit "feat: analytics, share previews, AI case study page" after I approve.
 ```
 
+## 4. Sprint 6: safe to share
+
+> US-30 and part of US-28 were done on 23 Dec 2026 in a Claude chat before this prompt was run.
+
+```text
+Sprint 6: US-28, US-29, US-30. Follow CLAUDE.md. Show me the diff before committing.
+
+1. Case study (US-28): in case-studies/governed-ai-agent-pilot/index.html replace the "In progress" label with "Completed 21 Dec 2026" and add a Results section using only these facts: <results>. Learner background: <MERN, or Java and Python>. Do not invent numbers. Add the page to the sitemap from scripts/build.mjs.
+2. Booking and analytics (US-29): set bookingUrl to <Google Calendar appointment link> and goatcounterCode to <code> in data/profile.json.
+3. Vercel (US-30): update buildCommand in vercel.json so case-studies/, learn/ and future page folders are copied too.
+4. Add US-27 to US-38 to docs/ROADMAP.md with status.
+
+Run npm run build, give me the preview command and a test checklist, then commit "feat: finish pilot case study, booking and analytics" after I approve.
+```
+
+## 5. Sprint 7: Skilling Playbook and checklist
+
+> Built on 23 Dec 2026 in a Claude chat from this prompt, with playbook.live set to false.
+
+```text
+Sprint 7: US-31, US-32, US-33. Follow CLAUDE.md. Show me the diff before committing.
+
+1. Create data/playbook.json with live:false, an opening line, two groups (L&D teams, solutioning teams) of dont / do / basis / sourceUrl, and 12 checklist questions in 4 stages. I'll paste the text: <text>.
+2. Generate playbook/index.html from scripts/build.mjs in the site's existing style. Show each don't and do as a pair that stacks at 375 px. The page must read fully without JavaScript.
+3. Generate checklist.html, print-ready on one A4 page, with my name, site link and booking link. Tell me to save it as skilling-checklist.pdf in the repo root. Count download clicks as a GoatCounter event.
+4. When playbook.live is true: change the hero button "View projects" to "Skilling checklist", replace Updates with Playbook in the menu, and add the page to the sitemap. Keep the Updates section on the page.
+5. Validate playbook.json in scripts/check.mjs: 12 questions, no empty fields, https source links.
+6. Add the new files to the Vercel build.
+
+Run npm run build, give me the preview command and a test checklist, then commit "feat: skilling playbook and checklist" after I approve.
+```
+
 ## Adding an update (everyday prompt)
 
 ```text

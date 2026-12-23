@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of 9 Dec 2026. `[x]` done, `[~]` built but waiting on an input, `[-]` deferred.
+Status as of 23 Dec 2026. `[x]` done, `[~]` built but waiting on an input, `[-]` deferred.
 
 ## Sprint 1 (27 Nov)
 
@@ -41,3 +41,29 @@ Status as of 9 Dec 2026. `[x]` done, `[~]` built but waiting on an input, `[-]` 
 - [x] **US-25 Learn Python by Building**: card in the Learn section, feed + RSS entry, in the nightly GitHub sync include list.
 - [x] **US-26 AI Portfolio Projects**: card in the Learn section, feed + RSS entry, in the nightly GitHub sync include list. The Learn section and nav item now show with these two cards; the Skill Switch cards join when `learn.live` is `true`.
 - [-] **US-23 Hindi toggle**, **US-24 live AI tutor**: later.
+
+## Sprint 6 (23–26 Dec): Safe to share
+
+- [ ] **US-27 Client privacy**: no public repo carries a client's name. Waiting on Parth (repo settings).
+- [~] **US-28 Finished case study**: labelled completed and in the sitemap. Waiting on the pilot results.
+- [ ] **US-29 Booking and analytics**: closes US-12 and US-16. Waiting on the booking link and GoatCounter code.
+- [x] **US-30 Vercel copy**: case studies, learn pages and the Sprint 7 pages are copied to the Vercel build.
+
+## Sprint 7 (30 Dec – 1 Jan): Skilling Playbook
+
+- [~] **US-31 Playbook page**: `/playbook/` built from `data/playbook.json`. Off until `playbook.live` is `true`. Items with `"draft": true` never show.
+- [~] **US-32 Checklist**: `/checklist.html` prints to one A4 page. When live, save it as `skilling-checklist.pdf` in the repo root and every checklist link switches to the PDF. Clicks are counted once US-29 is done.
+- [~] **US-33 Home page entry**: when live, the second hero button becomes "Skilling checklist" and Playbook replaces Updates in the menu.
+
+Preview without publishing: `npm run build -- --preview`. Run `npm run build` again before committing.
+
+## Sprint 8 (6–8 Jan): Work
+
+- [ ] **US-34 Work section**: Past, Now and Next replace Projects.
+- [ ] **US-35 Case study template**: new case studies come from one data entry.
+
+## Sprint 9 (20–22 Jan): Shelf and quotes
+
+- [ ] **US-36 Shelf page**: books and films.
+- [ ] **US-37 Quotes**: by role, with written permission.
+- [ ] **US-38 Easy updates**: one command to add a book, film, project or playbook point.
