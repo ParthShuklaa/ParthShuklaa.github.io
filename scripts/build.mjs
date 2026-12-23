@@ -623,7 +623,7 @@ ${rssItems}
 
 // resume-lines.html is unlisted (noindex), so it is left out of the sitemap.
 const today = new Date().toISOString().slice(0, 10);
-const sitemapPaths = ["/", "/how-this-site-works.html", "/trainer-profile.html"];
+const sitemapPaths = ["/", "/how-this-site-works.html", "/trainer-profile.html", "/case-studies/governed-ai-agent-pilot/"];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapPaths.map((p) => `  <url><loc>${esc(profile.siteUrl)}${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}${learn ? `\n  <url><loc>${esc(learn.url)}</loc><lastmod>${today}</lastmod></url>` : ""}
