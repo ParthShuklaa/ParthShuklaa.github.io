@@ -7,6 +7,22 @@
   <description>AI Transformation Lead: projects, posts, certifications and sessions.</description>
   <language>en</language>
   <item>
+    <title>New Claude skill: 30-day check-in after training</title>
+    <link>https://github.com/ParthShuklaa/trainer-skills-for-claude/tree/main/skills/training-30-day-check-in</link>
+    <guid isPermaLink="false">2026-12-25-https://github.com/ParthShuklaa/trainer-skills-for-claude/tree/main/skills/training-30-day-check-in</guid>
+    <pubDate>Fri, 25 Dec 2026 03:30:00 GMT</pubDate>
+    <category>GitHub</category>
+    <description>Drafts a follow-up note for each learner, then turns the replies into an impact report for L&amp;D.</description>
+  </item>
+  <item>
+    <title>GenAI Masterclass: free course, first two modules runnable</title>
+    <link>https://github.com/ParthShuklaa/genai-masterclass-demos</link>
+    <guid isPermaLink="false">2026-12-25-https://github.com/ParthShuklaa/genai-masterclass-demos</guid>
+    <pubDate>Fri, 25 Dec 2026 03:30:00 GMT</pubDate>
+    <category>GitHub</category>
+    <description>Semantic search and a RAG claims copilot you can run without an API key. 14 modules planned, open licence.</description>
+  </item>
+  <item>
     <title>Case study: a governed AI agent pilot for a Big Four firm</title>
     <link>https://parthshuklaa.github.io/case-studies/governed-ai-agent-pilot/</link>
     <guid isPermaLink="false">2026-12-17-https://parthshuklaa.github.io/case-studies/governed-ai-agent-pilot/</guid>

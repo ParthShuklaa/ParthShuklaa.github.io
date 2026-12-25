@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-25",
+    "platform": "github",
+    "title": "New Claude skill: 30-day check-in after training",
+    "summary": "Drafts a follow-up note for each learner, then turns the replies into an impact report for L&D.",
+    "url": "https://github.com/ParthShuklaa/trainer-skills-for-claude/tree/main/skills/training-30-day-check-in"
+  },
+  {
+    "date": "2026-12-25",
+    "platform": "github",
+    "title": "GenAI Masterclass: free course, first two modules runnable",
+    "summary": "Semantic search and a RAG claims copilot you can run without an API key. 14 modules planned, open licence.",
+    "url": "https://github.com/ParthShuklaa/genai-masterclass-demos"
+  },
+  {
     "date": "2026-12-17",
     "platform": "blog",
     "title": "Case study: a governed AI agent pilot for a Big Four firm",
