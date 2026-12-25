@@ -1,6 +1,20 @@
 {
-  "generatedAt": "2026-12-25T00:12:18.636Z",
+  "generatedAt": "2026-12-25T17:31:59.045Z",
   "repos": [
+    {
+      "name": "trainer-skills-for-claude",
+      "url": "https://github.com/ParthShuklaa/trainer-skills-for-claude",
+      "description": "Open-source Claude Agent Skills for L&D teams and technical trainers",
+      "pushedAt": "2026-12-25T17:25:05Z",
+      "stars": 0,
+      "topics": [
+        "claude",
+        "claude-skills",
+        "jupyter",
+        "pandas",
+        "training"
+      ]
+    },
     {
       "name": "ai-portfolio-projects",
       "url": "https://github.com/ParthShuklaa/ai-portfolio-projects",
@@ -16,20 +30,6 @@
       "pushedAt": "2026-12-06T19:27:55Z",
       "stars": 0,
       "topics": []
-    },
-    {
-      "name": "trainer-skills-for-claude",
-      "url": "https://github.com/ParthShuklaa/trainer-skills-for-claude",
-      "description": "Open-source Claude Agent Skills for L&D teams and technical trainers",
-      "pushedAt": "2026-11-28T17:01:15Z",
-      "stars": 0,
-      "topics": [
-        "claude",
-        "claude-skills",
-        "jupyter",
-        "pandas",
-        "training"
-      ]
     },
     {
       "name": "ai-adoption-readiness-check",
